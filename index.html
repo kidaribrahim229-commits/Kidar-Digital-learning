@@ -110,7 +110,7 @@ document.getElementById("registerBtn").addEventListener("click", async function 
   const message = document.getElementById("authMessage");
 
   if (!name || !email || !password) {
-    message.textContent = "Veuillez remplir tous les champs.";
+    message.textContent = "Erreur : les informations saisies sont incorrectes. Veuillez vérifier et réessayer.";
     return;
   }
 
