@@ -35,11 +35,28 @@ select{padding:9px;border-radius:6px}
 <option value="ar">العربية</option>
 </select>
 </header>
-<nav>
+
+<section id="student-auth">
+  <h2>Inscription étudiant</h2>
+  <input id="studentName" type="text" placeholder="Nom complet">
+  <input id="studentEmail" type="email" placeholder="Adresse e-mail">
+  <input id="studentPassword" type="password" placeholder="Mot de passe">
+  <button id="registerBtn" type="button">Créer mon compte</button>
+  <p id="authMessage"></p>
+</section>
+
 <a href="#home">Accueil</a>
 <a href="#courses">Formations</a>
 <a href="#contact">Contact</a>
 </nav>
+<section id="student-auth">
+  <h2>Inscription étudiant</h2>
+  <input id="studentName" type="text" placeholder="Nom complet">
+  <input id="studentEmail" type="email" placeholder="Adresse e-mail">
+  <input id="studentPassword" type="password" placeholder="Mot de passe">
+  <button id="registerBtn" type="button">Créer mon compte</button>
+  <p id="authMessage"></p>
+</section>
 <section class="hero" id="home">
 <h2 id="welcome">Bienvenue sur notre plateforme !</h2>
 <p id="description">Apprenez l'informatique, les réseaux et la cybersécurité.</p>
@@ -70,6 +87,46 @@ document.getElementById("description").textContent=t[l][1];
 document.getElementById("title").textContent=t[l][2];
 document.body.dir=l==="ar"?"rtl":"ltr";
 }
+</script>
+<!-->
+
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+  
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAgv6sBweQoX9i2JrkHi2wylRC5TzAAafM",
+  authDomain: "kidar-digital-learning.firebaseapp.com",
+  projectId: "kidar-digital-learning",
+  storageBucket: "kidar-digital-learning.firebasestorage.app",
+  messagingSenderId: "249824117699",
+  appId: "1:249824117699:web:19e45a868808f68a787376",
+  measurementId: "G-2HZ87CHQFR"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+</script>
+<script>
+document.getElementById("registerBtn").addEventListener("click", async function () {
+  const name = document.getElementById("studentName").value.trim();
+  const email = document.getElementById("studentEmail").value.trim();
+  const password = document.getElementById("studentPassword").value;
+  const message = document.getElementById("authMessage");
+
+  if (!name || !email || !password) {
+    message.textContent = "Veuillez remplir tous les champs.";
+    return;
+  }
+
+  try {
+    const credential = await auth.createUserWithEmailAndPassword(email, password);
+    await credential.user.updateProfile({ displayName: name });
+    message.textContent = "Compte créé avec succès !";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
 </script>
 </body>
 </html>
