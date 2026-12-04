@@ -1,1 +1,75 @@
 
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIDAR DIGITAL LEARNING</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f6fb;color:#172b46}
+header{background:#102943;color:white;padding:22px;text-align:center}
+header h1{color:#20d6a0}
+nav{background:#183c59;padding:16px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px}
+.hero{background:#102943;color:white;text-align:center;padding:65px 15px}
+.hero h2{font-size:30px}
+button{background:#20d6a0;border:0;padding:13px 22px;border-radius:7px;font-weight:bold}
+h2{text-align:center}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:25px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 12px #ddd}
+.card h3{color:#087f68}
+footer{background:#102943;color:white;text-align:center;padding:25px}
+select{padding:9px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+<h1>KIDAR DIGITAL LEARNING</h1>
+<p>Learn Today. Build Tomorrow.</p>
+<select id="lang" onchange="translatePage()">
+<option value="fr">Français</option>
+<option value="en">English</option>
+<option value="so">Somali</option>
+<option value="ar">العربية</option>
+</select>
+</header>
+<nav>
+<a href="#home">Accueil</a>
+<a href="#courses">Formations</a>
+<a href="#contact">Contact</a>
+</nav>
+<section class="hero" id="home">
+<h2 id="welcome">Bienvenue sur notre plateforme !</h2>
+<p id="description">Apprenez l'informatique, les réseaux et la cybersécurité.</p>
+<button onclick="document.getElementById('courses').scrollIntoView()">Découvrir les cours</button>
+</section>
+<h2 id="title">Nos formations</h2>
+<section class="courses" id="courses">
+<div class="card"><h3>💻 Programmation</h3><p>HTML, CSS, JavaScript et Python.</p></div>
+<div class="card"><h3>🌐 Réseaux informatiques</h3><p>Cisco, Linux et VLAN.</p></div>
+<div class="card"><h3>🔐 Cybersécurité</h3><p>Protégez les systèmes et les réseaux.</p></div>
+<div class="card"><h3>📚 Formation numérique</h3><p>Développez vos compétences professionnelles.</p></div>
+</section>
+<footer id="contact">
+<p>KIDAR DIGITAL LEARNING © 2026</p>
+<p>Learn Today. Build Tomorrow.</p>
+</footer>
+<script>
+function translatePage(){
+const l=document.getElementById("lang").value;
+const t={
+fr:["Bienvenue sur notre plateforme !","Apprenez l'informatique, les réseaux et la cybersécurité.","Nos formations"],
+en:["Welcome to our platform!","Learn computing, networking and cybersecurity.","Our courses"],
+so:["Ku soo dhawoow madalkeena!","Baro kombiyuutarka, shabakadaha iyo amniga internetka.","Koorsooyinkeena"],
+ar:["مرحباً بكم في منصتنا!","تعلم الحاسوب والشبكات والأمن السيبراني.","دوراتنا"]
+};
+document.getElementById("welcome").textContent=t[l][0];
+document.getElementById("description").textContent=t[l][1];
+document.getElementById("title").textContent=t[l][2];
+document.body.dir=l==="ar"?"rtl":"ltr";
+}
+</script>
+</body>
+</html>
