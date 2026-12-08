@@ -3,212 +3,265 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cours de cybersécurité - KIDAR</title>
+<meta name="description" content="Cours d'introduction à la cybersécurité - KIDAR DIGITAL LEARNING">
+<title>Cours 1 : Introduction à la cybersécurité | KIDAR DIGITAL LEARNING</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f0f4f8;
-  margin: 0;
-  color: #172554;
-}
-header {
-  background: #102a43;
-  color: white;
-  padding: 25px;
-  text-align: center;
-}
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
-}
-section {
-  background: white;
-  padding: 20px;
-  margin: 18px 0;
-  border-radius: 10px;
-}
-h2 { color: #087e8b; }
-li { margin: 10px 0; }
+:root{--navy:#102b46;--blue:#1769aa;--teal:#087f82;--green:#16c79a;--bg:#f1f5f9;--text:#20334a;--muted:#64748b;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:inherit}
+.top{background:#0b2036;color:#e8f2f8;padding:9px 6%;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{background:var(--navy);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;color:var(--green);text-decoration:none;line-height:1.25}
+.logo small{display:block;color:#d8e6ef;font-size:10px;letter-spacing:2px;margin-top:4px}
+header nav{display:flex;gap:18px;flex-wrap:wrap}
+header nav a{font-size:14px;text-decoration:none;color:white;font-weight:bold}
+header nav a:hover{color:var(--green)}
+.hero{background:linear-gradient(120deg,#102b46eF,#126078d9),url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;padding:65px 7%;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.eyebrow{color:#72f0ce;font-size:13px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin-bottom:16px}
+.hero p{font-size:18px;color:#e2edf4;max-width:650px}
+.hero-photo{width:100%;height:300px;object-fit:cover;border-radius:15px;border:4px solid #ffffff35;box-shadow:0 15px 40px #0005}
+.btn{display:inline-block;background:var(--green);color:#092e3b;text-decoration:none;border:0;border-radius:8px;padding:12px 20px;font-weight:bold;margin-top:22px;cursor:pointer}
+.btn:hover{background:#0fb48a}
+.container{width:min(1100px,92%);margin:30px auto}
+.welcome,.lesson,.quiz,.level{background:white;border-radius:16px;padding:28px;margin-bottom:24px;box-shadow:0 5px 22px #102b4610}
+.welcome h2,.lesson h2,.level h2,.quiz h2{color:var(--teal);font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.welcome p{font-size:18px}
+.lesson{display:grid;grid-template-columns:1fr 290px;gap:25px;align-items:center}
+.lesson.no-photo{display:block}
+.lesson img{width:100%;height:205px;object-fit:cover;border-radius:12px}
+.lesson h3{color:var(--navy);font-size:21px;margin:15px 0 8px}
+.lesson ul,.lesson ol{padding-left:23px;margin:10px 0}
+.lesson li{margin:5px 0}
+.callout{background:#eaf8f5;border-left:4px solid var(--green);padding:14px 17px;border-radius:8px;margin-top:14px}
+.cia{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:15px}
+.cia article{background:#f2f7fb;border-radius:12px;padding:18px}
+.cia h3{color:var(--blue);margin-bottom:6px}
+.threats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:15px}
+.threat{border:1px solid #e6edf3;border-radius:12px;overflow:hidden;background:#fff}
+.threat img{width:100%;height:175px;object-fit:cover;display:block}
+.threat div{padding:16px}
+.threat h3{color:var(--navy);margin-bottom:5px}
+.note{color:var(--muted);font-size:14px}
+.quiz-question{padding:17px 0;border-bottom:1px solid #e7edf2}
+.quiz-question:last-of-type{border-bottom:0}
+.quiz-question p{font-weight:bold;margin-bottom:9px}
+.quiz-question label{display:block;padding:5px 0;cursor:pointer}
+.quiz-question input{margin-right:8px;accent-color:var(--teal)}
+#quizResult{margin-top:18px;font-weight:bold;padding:13px;border-radius:8px;background:#eaf8f5;display:none}
+footer{background:#091d30;color:#dce8f1;text-align:center;padding:25px 12px;margin-top:40px;font-size:14px}
+footer strong{color:var(--green)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:45px 6%}.hero-photo{height:220px}.lesson{grid-template-columns:1fr}.lesson img{height:220px}.cia{grid-template-columns:1fr}.threats{grid-template-columns:1fr}header{justify-content:center;text-align:center}header nav{justify-content:center}}
 </style>
 </head>
 <body>
-
+<div class="top"><span>KIDAR DIGITAL LEARNING</span><span>Learn Today. Build Tomorrow.</span></div>
 <header>
-<h1>Cybersécurité</h1>
-<p>KIDAR DIGITAL LEARNING</p>
-<p>Learn Today. Build Tomorrow.</p>
+  <a class="logo" href="index.html">KIDAR DIGITAL LEARNING<small>EDUCATION • TECHNOLOGY • FUTURE</small></a>
+  <nav aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="#objectifs">Objectifs</a>
+    <a href="#contenu">Le cours</a>
+    <a href="#quiz">Évaluation</a>
+  </nav>
 </header>
 
-<main>
-
-<section>
-<h2>Bienvenue au cours</h2>
-<p>Apprenez à protéger les ordinateurs, les réseaux et les données contre les cyberattaques.</p>
+<section class="hero">
+  <div>
+    <div class="eyebrow">NIVEAU 1 • DÉBUTANT • COURS 1</div>
+    <h1>Introduction à la <span style="color:#72f0ce">cybersécurité</span></h1>
+    <p>Apprenez les bases de la protection des ordinateurs, des réseaux et des données contre les menaces numériques.</p>
+    <a class="btn" href="#contenu">Commencer le cours ↓</a>
+  </div>
+  <img class="hero-photo" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=85" alt="Illustration de cybersécurité et de protection numérique">
 </section>
 
-<section>
-<h2>Niveau 1 : Débutant</h2>
-<ol>
-<li><a href="#cours-introduction">Introduction à la cybersécurité</a></li>
-<li>Les virus et logiciels malveillants</li>
-<li>Créer un mot de passe sécurisé</li>
-<li>Reconnaître les messages de phishing</li>
-<li>Protéger ses données personnelles</li>
-</ol>
-</section>
+<main class="container">
+  <section class="welcome">
+    <h2>Bienvenue au cours</h2>
+    <p>Bienvenue dans votre première formation en cybersécurité ! Les ordinateurs, les téléphones, les serveurs et les réseaux sont utilisés partout. Ils doivent être protégés contre les virus, le vol de données, les accès non autorisés et d'autres risques numériques.</p>
+  </section>
 
+  <section class="level" id="objectifs">
+    <h2>Objectifs pédagogiques</h2>
+    <p>À la fin de ce cours, vous serez capable de :</p>
+    <ul>
+      <li>Expliquer ce qu'est la cybersécurité.</li>
+      <li>Identifier quelques menaces informatiques courantes.</li>
+      <li>Comprendre les trois principes fondamentaux de la sécurité.</li>
+      <li>Reconnaître plusieurs domaines de la cybersécurité.</li>
+      <li>Appliquer des habitudes simples pour mieux protéger vos comptes et appareils.</li>
+    </ul>
+  </section>
 
-<section>
-<h2>Niveau 2 : Intermédiaire</h2>
-<ol>
-<li>Sécurité des réseaux informatiques</li>
-<li>Découverte de Linux</li>
-<li>Pare-feu et antivirus</li>
-<li>Analyse des vulnérabilités dans un laboratoire autorisé</li>
-<li>Introduction à la cryptographie</li>
-</ol>
-</section>
+  <div id="contenu">
+    <section class="lesson">
+      <div>
+        <h2>1. Qu'est-ce que la cybersécurité ?</h2>
+        <p>La cybersécurité regroupe les méthodes, les technologies et les pratiques utilisées pour protéger les systèmes informatiques, les réseaux, les applications et les données contre les accès non autorisés, les dommages et les attaques.</p>
+        <h3>Exemple concret</h3>
+        <p>Une entreprise possède plusieurs ordinateurs connectés à un réseau. Elle doit protéger les dossiers de ses clients et empêcher les personnes non autorisées d'accéder à ses systèmes.</p>
+        <div class="callout"><strong>À retenir :</strong> la cybersécurité aide à préserver la confidentialité, l'exactitude et l'accès aux informations.</div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=900&q=85" alt="Professionnel travaillant sur un ordinateur">
+    </section>
 
-<section>
-<h2>Niveau 3 : Avancé</h2>
-<ol>
-<li>Tests d'intrusion autorisés</li>
-<li>Sécurité des serveurs</li>
-<li>Sécurité des applications web</li>
-<li>Analyse des incidents</li>
-<li>Réponse aux cyberattaques</li>
-</ol>
-</section>
+    <section class="lesson no-photo">
+      <h2>2. Les trois principes fondamentaux : CIA</h2>
+      <p>La triade CIA est un modèle couramment utilisé pour expliquer trois objectifs essentiels de la sécurité de l'information.</p>
+      <div class="cia">
+        <article><h3>Confidentialité</h3><p>Seules les personnes autorisées peuvent consulter les informations.</p><p class="note"><strong>Exemple :</strong> les résultats privés d'un étudiant ne sont visibles que par les personnes autorisées.</p></article>
+        <article><h3>Intégrité</h3><p>Les informations doivent rester exactes et ne pas être modifiées sans autorisation.</p><p class="note"><strong>Exemple :</strong> une note ne doit pas être changée par une personne non autorisée.</p></article>
+        <article><h3>Disponibilité</h3><p>Les systèmes et les informations doivent être accessibles aux utilisateurs autorisés lorsqu'ils en ont besoin.</p><p class="note"><strong>Exemple :</strong> une plateforme de cours doit être accessible aux étudiants.</p></article>
+      </div>
+    </section>
 
-<section>
-<h2>Exercice pratique</h2>
-<p>Question : pourquoi faut-il utiliser un mot de passe différent pour chaque compte ?</p>
-</section>
+    <section class="lesson no-photo">
+      <h2>3. Les principales menaces informatiques</h2>
+      <p>Une menace informatique est un danger susceptible de compromettre un appareil, un réseau ou des informations.</p>
+      <div class="threats">
+        <article class="threat">
+          <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&w=900&q=85" alt="Écran représentant une alerte de sécurité informatique">
+          <div><h3>Les virus et logiciels malveillants</h3><p>Des programmes conçus pour perturber un appareil, endommager des fichiers ou effectuer des actions sans autorisation.</p></div>
+        </article>
+        <article class="threat">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=85" alt="Personne utilisant un ordinateur pour consulter des messages">
+          <div><h3>Le phishing (hameçonnage)</h3><p>Des messages ou sites trompeurs qui cherchent à pousser une personne à révéler des informations privées.</p></div>
+        </article>
+        <article class="threat">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Ordinateur et réseau informatique">
+          <div><h3>Les accès non autorisés</h3><p>Une personne consulte ou utilise un compte, un appareil ou un système sans permission.</p></div>
+        </article>
+        <article class="threat">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Composants électroniques d'un système informatique">
+          <div><h3>Les rançongiciels</h3><p>Des logiciels malveillants qui bloquent l'accès à des données et réclament une rançon pour prétendre le rétablir.</p></div>
+        </article>
+      </div>
+      <div class="callout"><strong>Conseil :</strong> gardez vos appareils à jour, faites des sauvegardes et vérifiez les messages inattendus avant de cliquer sur un lien.</div>
+    </section>
 
-<section>
-<h2>Examen</h2>
-<p>1. Qu'est-ce que le phishing ?</p>
-<p>2. À quoi sert un pare-feu ?</p>
-<p>3. Pourquoi faut-il protéger ses données personnelles ?</p>
-</section>
+    <section class="lesson">
+      <div>
+        <h2>4. Les domaines de la cybersécurité</h2>
+        <ul>
+          <li><strong>Sécurité des réseaux :</strong> protéger les communications et les équipements réseau.</li>
+          <li><strong>Sécurité des systèmes :</strong> protéger les ordinateurs et les serveurs.</li>
+          <li><strong>Sécurité des applications :</strong> réduire les failles dans les logiciels.</li>
+          <li><strong>Sécurité du cloud :</strong> protéger les données et services hébergés en ligne.</li>
+          <li><strong>Protection des données :</strong> contrôler l'accès et préserver les informations.</li>
+          <li><strong>Gestion des risques :</strong> identifier les dangers et préparer des mesures de protection.</li>
+        </ul>
+      </div>
+      <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85" alt="Infrastructure de serveurs et réseau informatique">
+    </section>
 
+    <section class="lesson">
+      <div>
+        <h2>5. Les bonnes pratiques de sécurité</h2>
+        <ol>
+          <li>Utilisez un mot de passe long, unique et difficile à deviner pour chaque compte important.</li>
+          <li>Activez la double authentification lorsqu'elle est proposée.</li>
+          <li>Installez les mises à jour de vos appareils et applications.</li>
+          <li>Évitez les liens et pièces jointes inattendus ou suspects.</li>
+          <li>Téléchargez les logiciels depuis des sources fiables.</li>
+          <li>Effectuez des sauvegardes régulières de vos fichiers importants.</li>
+          <li>Sécurisez votre réseau Wi-Fi avec un mot de passe robuste.</li>
+        </ol>
+      </div>
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Apprentissage des bonnes pratiques numériques">
+    </section>
+
+    <section class="welcome">
+      <h2>Résumé du cours</h2>
+      <p>La cybersécurité vise à protéger les systèmes, les réseaux et les informations. Les trois principes fondamentaux sont la confidentialité, l'intégrité et la disponibilité. Chacun peut contribuer à la sécurité en adoptant de bonnes pratiques numériques.</p>
+    </section>
+  </div>
+
+  <section class="quiz" id="quiz">
+    <h2>6. Évaluation des connaissances</h2>
+    <p>Répondez aux cinq questions pour vérifier ce que vous avez appris.</p>
+    <form id="quizForm">
+      <div class="quiz-question">
+        <p>1. Que signifie la cybersécurité ?</p>
+        <label><input type="radio" name="q1" value="a"> Créer des sites Internet uniquement</label>
+        <label><input type="radio" name="q1" value="b"> Protéger les systèmes, les réseaux et les données</label>
+        <label><input type="radio" name="q1" value="c"> Réparer les écrans</label>
+      </div>
+      <div class="quiz-question">
+        <p>2. Que signifie la confidentialité ?</p>
+        <label><input type="radio" name="q2" value="a"> Tout le monde peut consulter les informations</label>
+        <label><input type="radio" name="q2" value="b"> Seules les personnes autorisées accèdent aux informations</label>
+        <label><input type="radio" name="q2" value="c"> Les données sont toujours supprimées</label>
+      </div>
+      <div class="quiz-question">
+        <p>3. Qu'est-ce que le phishing ?</p>
+        <label><input type="radio" name="q3" value="a"> Un message ou site frauduleux qui cherche à tromper l'utilisateur</label>
+        <label><input type="radio" name="q3" value="b"> Un antivirus</label>
+        <label><input type="radio" name="q3" value="c"> Un câble réseau</label>
+      </div>
+      <div class="quiz-question">
+        <p>4. Quel principe garantit l'accès aux services quand ils sont nécessaires ?</p>
+        <label><input type="radio" name="q4" value="a"> Intégrité</label>
+        <label><input type="radio" name="q4" value="b"> Confidentialité</label>
+        <label><input type="radio" name="q4" value="c"> Disponibilité</label>
+      </div>
+      <div class="quiz-question">
+        <p>5. Quelle pratique renforce la protection d'un compte ?</p>
+        <label><input type="radio" name="q5" value="a"> Partager son mot de passe</label>
+        <label><input type="radio" name="q5" value="b"> Ignorer les mises à jour</label>
+        <label><input type="radio" name="q5" value="c"> Activer la double authentification</label>
+      </div>
+      <button class="btn" type="submit">Corriger mes réponses</button>
+      <button class="btn" type="reset" style="background:#e4edf4;margin-left:8px">Recommencer</button>
+    </form>
+    <div id="quizResult" role="status" aria-live="polite"></div>
+  </section>
+
+  <p style="text-align:center;margin:25px 0"><a class="btn" href="index.html">← Retour à l'accueil</a></p>
 </main>
 
-<!-- COURS 1 : INTRODUCTION A LA CYBERSECURITE -->
-<style>
-.lesson-kidar {
-  max-width: 900px;
-  margin: 25px auto;
-  padding: 18px;
-  font-family: Arial, sans-serif;
-  line-height: 1.7;
-  color: #172033;
-}
-.lesson-kidar h2 {
-  color: #0756a5;
-  text-align: center;
-}
-.lesson-kidar h3 {
-  color: #0756a5;
-  margin-top: 25px;
-}
-.lesson-kidar .lesson-box {
-  background: #f0f6ff;
-  padding: 16px;
-  border-radius: 12px;
-  margin: 15px 0;
-}
-.lesson-kidar .lesson-example {
-  background: #fff8e7;
-  padding: 15px;
-  border-left: 4px solid #e5a000;
-  border-radius: 8px;
-}
-.lesson-kidar li {
-  margin-bottom: 8px;
-}
-.lesson-kidar .quiz-question {
-  background: #f5f7fa;
-  padding: 15px;
-  border-radius: 10px;
-  margin: 15px 0;
-}
-.lesson-kidar button {
-  background: #0756a5;
-  color: white;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-top: 12px;
-}
-.lesson-kidar button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-.lesson-kidar .quiz-result {
-  font-weight: bold;
-  margin-top: 15px;
-}
-</style>
+<footer>
+  <strong>KIDAR DIGITAL LEARNING</strong><br>
+  Learn Today. Build Tomorrow.<br>
+  © 2026 KIDAR DIGITAL LEARNING. Tous droits réservés.
+</footer>
 
 <script>
-(function () {
-  const quiz = document.getElementById("quiz-cyber");
-  const resultat = document.getElementById("resultat-quiz");
+const quizForm = document.getElementById('quizForm');
+const result = document.getElementById('quizResult');
+const correctAnswers = {q1:'b',q2:'b',q3:'a',q4:'c',q5:'c'};
 
-  if (!quiz || !resultat) return;
+quizForm.addEventListener('submit', function(event) {
+  event.preventDefault();
+  let score = 0;
+  let unanswered = [];
+  for (let i = 1; i <= 5; i++) {
+    const answer = quizForm.querySelector('input[name="q' + i + '"]:checked');
+    if (!answer) unanswered.push(i);
+    else if (answer.value === correctAnswers['q' + i]) score++;
+  }
+  if (unanswered.length) {
+    result.style.display = 'block';
+    result.textContent = 'Veuillez répondre à toutes les questions. Questions restantes : ' + unanswered.join(', ') + '.';
+    result.style.background = '#fff4df';
+    result.style.color = '#805500';
+    return;
+  }
+  result.style.display = 'block';
+  result.style.background = '#eaf8f5';
+  result.style.color = '#087f68';
+  result.textContent = 'Votre résultat : ' + score + ' / 5. ' +
+    (score === 5 ? 'Excellent travail ! Vous maîtrisez les bases de ce cours.' :
+    score >= 3 ? 'Bon travail ! Relisez les parties où vous avez hésité.' :
+    'Continuez à apprendre : relisez le cours puis réessayez.');
+});
 
-  quiz.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const bonnesReponses = {
-      q1: "b",
-      q2: "a",
-      q3: "c",
-      q4: "b",
-      q5: "b"
-    };
-
-    let score = 0;
-    let nombreReponses = 0;
-
-    for (const question in bonnesReponses) {
-      const choix = quiz.querySelector(
-        'input[name="' + question + '"]:checked'
-      );
-
-      if (choix) {
-        nombreReponses++;
-        if (choix.value === bonnesReponses[question]) {
-          score++;
-        }
-      }
-    }
-
-    if (nombreReponses < 5) {
-      resultat.textContent =
-        "Veuillez répondre aux 5 questions avant la correction.";
-      return;
-    }
-
-    resultat.textContent =
-      "Votre note : " + score + "/5. " +
-      (score === 5
-        ? "Excellent ! Toutes les réponses sont correctes."
-        : score >= 3
-        ? "Bien joué ! Continuez à apprendre."
-        : "Continuez vos efforts et relisez la leçon.");
-
-  });
-
-  quiz.addEventListener("reset", function () {
-    resultat.textContent = "";
-  });
-})();
+quizForm.addEventListener('reset', function() {
+  result.style.display = 'none';
+  result.textContent = '';
+});
 </script>
-<!-- FIN DU COURS 1 -->
-
 </body>
 </html>
