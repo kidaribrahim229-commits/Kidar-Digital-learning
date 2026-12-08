@@ -2,9 +2,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-5">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>KIDAR DIGITAL LEARNING</title>
 
 <style>
@@ -18,194 +17,209 @@ body {
   font-family: Arial, sans-serif;
   background: #f3f6fb;
   color: #172b46;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
-/* HEADER */
 header {
   background: #102943;
   color: white;
-  padding: 18px 7%;
+  padding: 12px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 10px;
 }
 
 .logo {
-  font-size: 22px;
+  font-size: 19px;
   font-weight: bold;
   color: #20d6a0;
 }
 
 header select {
-  padding: 10px;
+  padding: 8px;
   border-radius: 8px;
 }
 
-/* NAVIGATION */
 nav {
   background: #183c59;
-  padding: 15px;
+  padding: 10px;
   text-align: center;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  margin: 0 13px;
+  margin: 0 9px;
   font-weight: bold;
+  font-size: 14px;
 }
 
 nav a:hover {
   color: #20d6a0;
 }
 
-/* HERO */
+/* ACCUEIL */
 .hero {
   background: linear-gradient(135deg, #102943, #19516a);
   color: white;
   text-align: center;
-  padding: 85px 20px;
+  padding: 35px 15px;
 }
 
 .hero h1 {
-  font-size: 38px;
+  font-size: 27px;
   color: #20d6a0;
-  margin-bottom: 15px;
+  margin-bottom: 8px;
+}
+
+.hero h2 {
+  font-size: 19px;
+  margin-bottom: 8px;
 }
 
 .hero p {
-  font-size: 19px;
-  margin-bottom: 25px;
+  font-size: 15px;
+  margin-bottom: 15px;
 }
 
 .btn {
   display: inline-block;
   background: #20d6a0;
   color: #102943;
-  padding: 14px 27px;
-  border-radius: 9px;
+  padding: 11px 18px;
+  border-radius: 8px;
   border: none;
   font-weight: bold;
   text-decoration: none;
   cursor: pointer;
-  transition: 0.3s;
 }
 
 .btn:hover {
   background: #17b98b;
-  transform: translateY(-3px);
 }
 
-/* GENERAL SECTIONS */
+/* SECTIONS */
 .section {
-  padding: 65px 7%;
+  padding: 35px 6%;
   text-align: center;
 }
 
 .section h2 {
-  font-size: 30px;
-  margin-bottom: 15px;
+  font-size: 25px;
+  margin-bottom: 10px;
 }
 
 .subtitle {
   color: #64748b;
-  margin-bottom: 35px;
+  margin-bottom: 20px;
 }
 
-/* COURSES */
+/* ESPACE ETUDIANT */
+#student-auth {
+  background: white;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 25px 20px;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+#student-auth h3 {
+  color: #087f68;
+  margin: 18px 0 10px;
+}
+
+#student-auth input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #ccd5df;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.auth-buttons button {
+  flex: 1;
+}
+
+#authMessage {
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+#studentStatus {
+  margin-top: 12px;
+  color: #087f68;
+  font-weight: bold;
+}
+
+/* FORMATIONS */
 .courses {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-  margin-top: 35px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
 }
 
 .card {
   background: white;
-  padding: 30px 22px;
-  border-radius: 15px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+  padding: 22px 17px;
+  border-radius: 13px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.07);
   transition: 0.3s;
 }
 
 .card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  transform: translateY(-4px);
 }
 
 .card .emoji {
-  font-size: 43px;
-  margin-bottom: 12px;
+  font-size: 38px;
+  margin-bottom: 8px;
 }
 
 .card h3 {
   color: #087f68;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .card p {
   color: #64748b;
+  font-size: 14px;
 }
 
 .card a {
   display: inline-block;
-  margin-top: 18px;
+  margin-top: 13px;
   color: #087f68;
   font-weight: bold;
   text-decoration: none;
 }
 
-/* REGISTRATION */
-#student-auth {
-  background: white;
-  max-width: 550px;
-  margin: 30px auto;
-  padding: 35px 25px;
-  border-radius: 15px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+.card a:hover {
+  text-decoration: underline;
 }
 
-#student-auth h2 {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-#student-auth input {
-  width: 100%;
-  padding: 14px;
-  margin-bottom: 15px;
-  border: 1px solid #ccd5df;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-#registerBtn {
-  width: 100%;
-  font-size: 16px;
-}
-
-#authMessage {
-  margin-top: 15px;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-/* FOOTER */
 footer {
   background: #102943;
   color: white;
   text-align: center;
-  padding: 35px 15px;
+  padding: 25px 12px;
+  font-size: 14px;
 }
 
 footer strong {
   color: #20d6a0;
 }
 
-/* MOBILE */
 @media(max-width:600px) {
   header {
     justify-content: center;
@@ -214,35 +228,20 @@ footer strong {
 
   nav a {
     display: inline-block;
-    margin: 6px 9px;
-  }
-
-  .hero {
-    padding: 60px 18px;
+    margin: 5px 6px;
   }
 
   .hero h1 {
-    font-size: 29px;
-  }
-
-  .hero p {
-    font-size: 16px;
+    font-size: 23px;
   }
 
   .section {
-    padding: 45px 18px;
+    padding: 28px 15px;
   }
 
-  .section h2 {
-    font-size: 25px;
+  .courses {
+    grid-template-columns: 1fr;
   }
-}
-.card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 15px;
 }
 </style>
 </head>
@@ -264,12 +263,12 @@ footer strong {
 <!-- NAVIGATION -->
 <nav>
   <a href="#home">Accueil</a>
-  <a href="#courses">Formations</a>
   <a href="#student-auth">Inscription</a>
+  <a href="#courses">Nos formations</a>
   <a href="#contact">Contact</a>
 </nav>
 
-<!-- HERO -->
+<!-- ACCUEIL -->
 <section class="hero" id="home">
   <h1>KIDAR DIGITAL LEARNING</h1>
 
@@ -279,17 +278,82 @@ footer strong {
     Apprenez l'informatique, les réseaux et la cybersécurité.
   </p>
 
-  <a href="#courses" class="btn">
-    Découvrir les formations
-  
+  <a href="#student-auth" class="btn">
+    Commencer maintenant
+  </a>
+</section>
 
-<!-- COURSES -->
+<!-- ESPACE ETUDIANT -->
+<section class="section" id="student-auth">
+
+  <h2>Espace étudiant</h2>
+
+  <p class="subtitle">
+    Créez votre compte ou connectez-vous pour accéder aux cours.
+  </p>
+
+  <h3>Créer un compte</h3>
+
+  <input
+    id="studentName"
+    type="text"
+    placeholder="Nom complet"
+  >
+
+  <input
+    id="studentEmail"
+    type="email"
+    placeholder="Adresse e-mail"
+  >
+
+  <input
+    id="studentPassword"
+    type="password"
+    placeholder="Mot de passe (6 caractères minimum)"
+    minlength="6"
+  >
+
+  <button id="registerBtn" class="btn" type="button">
+    Créer mon compte
+  </button>
+
+  <h3>Déjà inscrit ? Connectez-vous</h3>
+
+  <input
+    id="loginEmail"
+    type="email"
+    placeholder="Votre adresse e-mail"
+  >
+
+  <input
+    id="loginPassword"
+    type="password"
+    placeholder="Votre mot de passe"
+  >
+
+  <div class="auth-buttons">
+    <button id="loginBtn" class="btn" type="button">
+      Se connecter
+    </button>
+
+    <button id="logoutBtn" class="btn" type="button" hidden>
+      Se déconnecter
+    </button>
+  </div>
+
+  <p id="authMessage" aria-live="polite"></p>
+  <p id="studentStatus"></p>
+
+</section>
+
+<!-- NOS FORMATIONS -->
 <section class="section" id="courses">
 
   <h2 id="title">Nos formations</h2>
 
   <p class="subtitle">
-    Développez vos compétences numériques avec KIDAR DIGITAL LEARNING.
+    Découvrez nos formations et développez vos compétences numériques.
+    Connectez-vous pour ouvrir les cours.
   </p>
 
   <div class="courses">
@@ -298,67 +362,39 @@ footer strong {
       <div class="emoji">💻</div>
       <h3>Programmation</h3>
       <p>HTML, CSS, JavaScript et Python.</p>
-      <a href="#">Découvrir →</a>
+      <a href="programmation.html" class="course-link">
+        Découvrir →
+      </a>
     </div>
 
     <div class="card">
       <div class="emoji">🌐</div>
       <h3>Réseaux informatiques</h3>
       <p>Cisco, Linux, routage et VLAN.</p>
-      <a href="#">Découvrir →</a>
+      <a href="reseaux.html" class="course-link">
+        Découvrir →
+      </a>
     </div>
 
     <div class="card">
       <div class="emoji">🔐</div>
       <h3>Cybersécurité</h3>
       <p>Découvrez la sécurité des systèmes et des réseaux.</p>
-      <a href="cybersecurite.html">Découvrir →</a>
+      <a href="cybersecurite.html" class="course-link">
+        Découvrir →
+      </a>
     </div>
 
     <div class="card">
       <div class="emoji">📚</div>
       <h3>Formation numérique</h3>
       <p>Développez vos compétences professionnelles.</p>
-      <a href="#">Découvrir →</a>
+      <a href="formation-numerique.html" class="course-link">
+        Découvrir →
+      </a>
     </div>
 
   </div>
-</section>
-
-<!-- STUDENT REGISTRATION -->
-<section class="section" id="registration">
-
-  <div id="student-auth">
-
-    <h2>Inscription étudiant</h2>
-
-    <input
-      id="studentName"
-      type="text"
-      placeholder="Nom complet"
-    >
-
-    <input
-      id="studentEmail"
-      type="email"
-      placeholder="Adresse e-mail"
-    >
-
-    <input
-      id="studentPassword"
-      type="password"
-      placeholder="Mot de passe (6 caractères minimum)"
-      minlength="6"
-    >
-
-    <button id="registerBtn" class="btn" type="button">
-      Créer mon compte
-    </button>
-
-    <p id="authMessage" aria-live="polite"></p>
-
-  </div>
-
 </section>
 
 <!-- FOOTER -->
@@ -369,10 +405,9 @@ footer strong {
   <p>© 2026 KIDAR DIGITAL LEARNING. Tous droits réservés.</p>
 </footer>
 
-<!-- TRANSLATION -->
+<!-- TRADUCTION -->
 <script>
 function translatePage() {
-
   const l = document.getElementById("lang").value;
 
   const t = {
@@ -381,19 +416,16 @@ function translatePage() {
       "Apprenez l'informatique, les réseaux et la cybersécurité.",
       "Nos formations"
     ],
-
     en: [
       "Welcome to our platform!",
       "Learn computing, networking and cybersecurity.",
       "Our courses"
     ],
-
     so: [
       "Ku soo dhawoow madalkeena!",
       "Baro kombiyuutarka, shabakadaha iyo amniga internetka.",
       "Koorsooyinkeena"
     ],
-
     ar: [
       "مرحباً بكم في منصتنا!",
       "تعلم الحاسوب والشبكات والأمن السيبراني.",
@@ -428,12 +460,32 @@ firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 
-document.getElementById("registerBtn").addEventListener("click", async function () {
+const message = document.getElementById("authMessage");
+const status = document.getElementById("studentStatus");
+
+/* AFFICHER LES ERREURS */
+function showError(error) {
+  if (error.code === "auth/email-already-in-use") {
+    message.textContent = "Cette adresse e-mail possède déjà un compte.";
+  } else if (error.code === "auth/invalid-email") {
+    message.textContent = "Adresse e-mail invalide.";
+  } else if (
+    error.code === "auth/invalid-credential" ||
+    error.code === "auth/wrong-password" ||
+    error.code === "auth/user-not-found"
+  ) {
+    message.textContent = "E-mail ou mot de passe incorrect.";
+  } else {
+    message.textContent = "Erreur : " + error.message;
+  }
+}
+
+/* CREATION DU COMPTE */
+document.getElementById("registerBtn").addEventListener("click", async function() {
 
   const name = document.getElementById("studentName").value.trim();
   const email = document.getElementById("studentEmail").value.trim();
   const password = document.getElementById("studentPassword").value;
-  const message = document.getElementById("authMessage");
 
   if (!name || !email || password.length < 6) {
     message.textContent =
@@ -444,7 +496,6 @@ document.getElementById("registerBtn").addEventListener("click", async function 
   message.textContent = "Création du compte en cours...";
 
   try {
-
     const credential = await auth.createUserWithEmailAndPassword(
       email,
       password
@@ -457,17 +508,97 @@ document.getElementById("registerBtn").addEventListener("click", async function 
     message.textContent = "Compte créé avec succès ! Bienvenue " + name;
 
   } catch (error) {
+    showError(error);
+  }
+});
 
-    if (error.code === "auth/email-already-in-use") {
-      message.textContent = "Cette adresse e-mail possède déjà un compte.";
-    } else if (error.code === "auth/invalid-email") {
-      message.textContent = "Adresse e-mail invalide.";
-    } else {
-      message.textContent = "Erreur : " + error.message;
-    }
+/* CONNEXION */
+document.getElementById("loginBtn").addEventListener("click", async function() {
 
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if (!email || !password) {
+    message.textContent = "Entrez votre adresse e-mail et votre mot de passe.";
+    return;
   }
 
+  message.textContent = "Connexion en cours...";
+
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+    message.textContent = "Connexion réussie !";
+
+  } catch (error) {
+    showError(error);
+  }
+});
+
+/* DECONNEXION */
+document.getElementById("logoutBtn").addEventListener("click", async function() {
+
+  try {
+    await auth.signOut();
+    message.textContent = "Vous êtes déconnecté.";
+
+  } catch (error) {
+    showError(error);
+  }
+});
+
+/* VERIFICATION DE LA CONNEXION */
+auth.onAuthStateChanged(function(user) {
+
+  const logoutBtn = document.getElementById("logoutBtn");
+  const loginBtn = document.getElementById("loginBtn");
+  const registerBtn = document.getElementById("registerBtn");
+
+  if (user) {
+    status.textContent =
+      "Connecté : " + (user.displayName || user.email);
+
+    logoutBtn.hidden = false;
+    loginBtn.hidden = true;
+    registerBtn.hidden = true;
+
+  } else {
+    status.textContent = "Vous n'êtes pas connecté.";
+
+    logoutBtn.hidden = true;
+    loginBtn.hidden = false;
+    registerBtn.hidden = false;
+  }
+});
+
+/* ACCES AUX FORMATIONS */
+document.querySelectorAll(".course-link").forEach(function(link) {
+
+  link.addEventListener("click", async function(event) {
+
+    event.preventDefault();
+
+    const destination = link.getAttribute("href");
+
+    try {
+      const user = auth.currentUser;
+
+      if (!user) {
+        message.textContent =
+          "Veuillez créer un compte ou vous connecter avant de suivre un cours.";
+
+        document.getElementById("student-auth").scrollIntoView({
+          behavior: "smooth"
+        });
+
+        return;
+      }
+
+      window.location.href = destination;
+
+    } catch (error) {
+      message.textContent = "Vérification de connexion impossible.";
+    }
+  });
 });
 </script>
 
