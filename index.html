@@ -1,313 +1,42 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#081321">
-<meta name="description" content="KIDAR DIGITAL LEARNING : apprenez la programmation, les réseaux informatiques et la cybersécurité.">
-<title>KIDAR DIGITAL LEARNING</title>
-
+<html lang="fr"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061426">
+<meta name="description" content="KIDAR DIGITAL LEARNING : programmation, réseaux et cybersécurité."><title>KIDAR DIGITAL LEARNING</title>
 <style>
-:root {
-  --navy:#081321; --blue:#12334b; --green:#20e6ad;
-  --dark:#f1f5f9; --muted:#b4c3d1; --panel:#12273b;
-  --border:#29465c; --white:#fff;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;color:var(--dark);background:var(--navy);line-height:1.6}
-a{text-decoration:none}
-.container{width:min(1150px,92%);margin:auto}
-header{background:#07111e;color:white;padding:15px 0;border-bottom:1px solid #1c3b50}
-.header-content{display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{font-size:22px;font-weight:800;color:var(--green);letter-spacing:.5px}
-#lang{padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:#12273b;color:white;font-size:15px}
-nav{background:#10243a;position:sticky;top:0;z-index:100;border-bottom:1px solid #24445c}
-.nav-content{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:28px;padding:14px 0}
-nav a{color:white;font-weight:bold;font-size:15px;transition:.25s}
-nav a:hover{color:var(--green);text-shadow:0 0 12px var(--green)}
-.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 35%,#164c5c 0%,transparent 34%),linear-gradient(120deg,#071321,#102c46 65%,#071321);color:white;padding:88px 0}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(32,230,173,.2);border-radius:50%;pointer-events:none}
-.hero:before{width:360px;height:360px;right:4%;top:4%;box-shadow:0 0 45px rgba(32,230,173,.12),inset 0 0 45px rgba(32,230,173,.08);animation:pulseCircle 6s infinite ease-in-out}
-.hero:after{width:230px;height:230px;right:9%;top:16%;border-style:dashed;animation:rotateRing 28s linear infinite}
-.hero-content{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px}
-.hero-label{color:var(--green);font-weight:bold;letter-spacing:2px;margin-bottom:15px;font-size:13px}
-.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.12;margin-bottom:20px}
-.hero h1 span{color:var(--green)}
-.hero p{color:#d5e1eb;font-size:18px;margin-bottom:28px;max-width:570px}
-.btn{display:inline-block;background:var(--green);color:#071a28;padding:13px 23px;border:0;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;transition:.25s;box-shadow:0 0 16px rgba(32,230,173,.18)}
-.btn:hover{background:#55f5c5;transform:translateY(-3px);box-shadow:0 0 25px rgba(32,230,173,.35)}
-.btn-outline{display:inline-block;color:white;border:1px solid #5b8197;padding:12px 22px;border-radius:8px;font-weight:bold;margin-left:10px;transition:.25s}
-.btn-outline:hover{border-color:var(--green);color:var(--green)}
-.hero-image-wrap{position:relative;min-height:340px;display:grid;place-items:center}
-.hero-image{width:100%;height:340px;object-fit:cover;border-radius:22px;border:2px solid rgba(32,230,173,.35);box-shadow:0 0 38px rgba(32,230,173,.16);animation:floatingImage 5s ease-in-out infinite}
-.hero-glow{position:absolute;width:75%;height:70%;border-radius:50%;background:rgba(32,230,173,.12);filter:blur(55px);z-index:-1}
-.stats{background:#10243a;padding:27px 0;border-top:1px solid #24445c;border-bottom:1px solid #24445c}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
-.stat strong{display:block;color:var(--green);font-size:27px}
-.stat span{color:#bdcbd8}
-.section{padding:72px 0;background:#091522}
-.section-title{text-align:center;font-size:34px;margin-bottom:12px;color:white}
-.section-subtitle{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 38px;font-size:17px}
-.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;overflow:hidden;box-shadow:0 8px 25px rgba(0,0,0,.2);transition:transform .35s,border-color .35s,box-shadow .35s}
-.card:hover{transform:translateY(-8px);border-color:var(--green);box-shadow:0 0 25px rgba(32,230,173,.15)}
-.card-image-wrap{height:165px;overflow:hidden;background:#0c1d2d}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover img{transform:scale(1.08)}
-.card-content{padding:21px}
-.card h3{color:var(--green);font-size:19px;margin-bottom:9px}
-.card p{color:#bdcbd8;font-size:14px}
-.course-level{display:inline-block;margin-top:12px;padding:3px 9px;border-radius:20px;background:rgba(32,230,173,.12);color:var(--green);font-size:12px;font-weight:bold}
-.course-link{display:inline-block;margin-top:14px;color:var(--green);font-weight:bold}
-.course-link:hover{text-decoration:underline}
-.why{background:#10243a}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.why-card{background:#172f46;border:1px solid var(--border);padding:28px;border-radius:13px;text-align:center;transition:.3s}
-.why-card:hover{transform:translateY(-6px);border-color:var(--green)}
-.why-card .icon{font-size:38px;margin-bottom:12px}
-.why-card h3{color:var(--green);margin-bottom:10px}
-.why-card p{color:#c0ceda}
-#student-auth{background:var(--panel);border:1px solid var(--border);max-width:650px;margin:auto;padding:35px 30px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);color:white}
-#student-auth h3{color:var(--green);margin:22px 0 12px}
-#student-auth h3:first-child{margin-top:0}
-#student-auth input{display:block;width:100%;padding:14px;margin-bottom:13px;background:#091522;color:white;border:1px solid #34516a;border-radius:8px;font-size:15px;outline:none}
-#student-auth input::placeholder{color:#91a4b6}
-#student-auth input:focus{border-color:var(--green)}
-.auth-buttons{display:flex;gap:12px;flex-wrap:wrap}
-.auth-buttons button{flex:1}
-#authMessage,#studentStatus{margin-top:14px;overflow-wrap:anywhere;color:var(--green)}
-.cta{background:radial-gradient(circle at center,#174c5c,transparent 70%),linear-gradient(120deg,#081321,#12334b);color:white;text-align:center;padding:65px 15px}
-.cta h2{font-size:32px;margin-bottom:12px}
-.cta p{margin-bottom:22px;color:#dce8f0}
-footer{background:#050e19;color:white;text-align:center;padding:35px 15px;border-top:1px solid #24445c}
-footer strong{color:var(--green)}
-footer p{margin-top:8px}
-[hidden]{display:none!important}
-@keyframes floatingImage{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes pulseCircle{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.12);opacity:1}}
-@keyframes rotateRing{to{transform:rotate(360deg)}}
-@media(max-width:900px){.courses{grid-template-columns:repeat(2,1fr)}.hero-content{grid-template-columns:1fr}.hero-image{height:300px}.hero-image-wrap{min-height:300px}}
-@media(max-width:600px){.logo{font-size:17px}.header-content{flex-wrap:wrap}.nav-content{gap:12px 18px}nav a{font-size:13px}.hero{padding:55px 0}.hero-image{height:230px}.hero-image-wrap{min-height:230px}.section{padding:50px 0}.section-title{font-size:27px}.courses,.why-grid{grid-template-columns:1fr}.stats-grid{gap:10px}.stat strong{font-size:22px}#student-auth{padding:25px 17px}.btn-outline{margin:12px 0 0}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-</style>
-</head>
-
-<body>
-<header>
-  <div class="container header-content">
-    <div class="logo">KIDAR DIGITAL LEARNING</div>
-    <select id="lang" onchange="translatePage()" aria-label="Choisir la langue">
-      <option value="fr">Français</option><option value="en">English</option>
-      <option value="so">Somali</option><option value="ar">العربية</option>
-    </select>
-  </div>
-</header>
-
-<nav>
-  <div class="container nav-content">
-    <a href="#home" data-i18n="navHome">Accueil</a>
-    <a href="#courses" data-i18n="navCourses">Formations</a>
-    <a href="#why" data-i18n="navWhy">À propos</a>
-    <a href="#student" data-i18n="navStudent">Espace étudiant</a>
-    <a href="#contact" data-i18n="navContact">Contact</a>
-  </div>
-</nav>
-
-<section class="hero" id="home">
-  <div class="container hero-content">
-    <div>
-      <div class="hero-label">LEARN TODAY. BUILD TOMORROW.</div>
-      <h1><span>KIDAR DIGITAL</span><br>LEARNING</h1>
-      <p id="description">Développez vos compétences en informatique, réseaux et cybersécurité avec nos formations.</p>
-      <a href="#courses" class="btn" data-i18n="start">Découvrir nos formations</a>
-      <a href="#student" class="btn-outline" data-i18n="join">Rejoindre la plateforme</a>
-    </div>
-    <div class="hero-image-wrap">
-      <div class="hero-glow"></div>
-      <img class="hero-image" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85" alt="Apprentissage des technologies numériques">
-    </div>
-  </div>
-</section>
-
-<section class="stats">
-  <div class="container stats-grid">
-    <div class="stat"><strong>04</strong><span data-i18n="stat1">Domaines de formation</span></div>
-    <div class="stat"><strong>24/7</strong><span data-i18n="stat2">Accès à la plateforme</span></div>
-    <div class="stat"><strong>4</strong><span data-i18n="stat3">Langues disponibles</span></div>
-  </div>
-</section>
-
-<section class="section" id="courses">
-  <div class="container">
-    <h2 class="section-title" data-i18n="coursesTitle">Nos formations</h2>
-    <p class="section-subtitle" data-i18n="coursesDesc">Explorez nos domaines de formation et développez vos compétences numériques.</p>
-    <div class="courses">
-      <article class="card">
-        <div class="card-image-wrap"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=700&q=85" alt="Programmation informatique" loading="lazy"></div>
-        <div class="card-content"><h3 data-i18n="programming">Programmation</h3><p>HTML, CSS, JavaScript et Python.</p><span class="course-level">Débutant</span><br><a href="programmation.html" class="course-link">Découvrir →</a></div>
-      </article>
-      <article class="card">
-        <div class="card-image-wrap"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=85" alt="Infrastructure réseau" loading="lazy"></div>
-        <div class="card-content"><h3 data-i18n="network">Réseaux informatiques</h3><p>Cisco, Linux, routage et VLAN.</p><span class="course-level">Débutant</span><br><a href="reseaux.html" class="course-link">Découvrir →</a></div>
-      </article>
-      <article class="card">
-        <div class="card-image-wrap"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=700&q=85" alt="Cybersécurité" loading="lazy"></div>
-        <div class="card-content"><h3 data-i18n="cyber">Cybersécurité</h3><p>Sécurité des systèmes et des réseaux.</p><span class="course-level">Débutant</span><br><a href="cybersecurite.html" class="course-link">Découvrir →</a><br><a href="mois-1.html" class="course-link">📘 Commencer le cours – Mois 1 →</a></div>
-      </article>
-      <article class="card">
-        <div class="card-image-wrap"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85" alt="Formation numérique" loading="lazy"></div>
-        <div class="card-content"><h3 data-i18n="digital">Formation numérique</h3><p>Outils numériques et compétences professionnelles.</p><span class="course-level">Débutant</span><br><a href="formation-numerique.html" class="course-link">Découvrir →</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section why" id="why">
-  <div class="container">
-    <h2 class="section-title" data-i18n="whyTitle">Pourquoi choisir KIDAR DIGITAL LEARNING ?</h2>
-    <p class="section-subtitle" data-i18n="whyDesc">Une plateforme conçue pour accompagner votre apprentissage.</p>
-    <div class="why-grid">
-      <div class="why-card"><div class="icon">🎓</div><h3 data-i18n="feature1">Apprentissage</h3><p data-i18n="feature1Desc">Apprenez progressivement avec des cours organisés.</p></div>
-      <div class="why-card"><div class="icon">💻</div><h3 data-i18n="feature2">Pratique</h3><p data-i18n="feature2Desc">Développez vos connaissances avec des exercices.</p></div>
-      <div class="why-card"><div class="icon">🌍</div><h3 data-i18n="feature3">Accessibilité</h3><p data-i18n="feature3Desc">Consultez notre plateforme sur téléphone ou ordinateur.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="student">
-  <div class="container">
-    <h2 class="section-title" data-i18n="studentTitle">Espace étudiant</h2>
-    <p class="section-subtitle" data-i18n="studentDesc">Créez votre compte ou connectez-vous pour accéder aux cours.</p>
-    <div id="student-auth">
-      <h3 data-i18n="registerTitle">Créer un compte</h3>
-      <input id="studentName" type="text" placeholder="Nom complet" autocomplete="name">
-      <input id="studentEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
-      <input id="studentPassword" type="password" placeholder="Mot de passe (6 caractères minimum)" minlength="6" autocomplete="new-password">
-      <button id="registerBtn" class="btn" type="button">Créer mon compte</button>
-      <h3 data-i18n="loginTitle">Déjà inscrit ? Connectez-vous</h3>
-      <input id="loginEmail" type="email" placeholder="Votre adresse e-mail" autocomplete="email">
-      <input id="loginPassword" type="password" placeholder="Votre mot de passe" autocomplete="current-password">
-      <div class="auth-buttons">
-        <button id="loginBtn" class="btn" type="button">Se connecter</button>
-        <button id="logoutBtn" class="btn" type="button" hidden>Se déconnecter</button>
-      </div>
-      <p id="authMessage" aria-live="polite"></p><p id="studentStatus"></p>
-    </div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="container">
-    <h2 data-i18n="ctaTitle">Votre avenir numérique commence ici.</h2>
-    <p data-i18n="ctaDesc">Rejoignez KIDAR DIGITAL LEARNING et développez vos compétences.</p>
-    <a href="#student" class="btn" data-i18n="join">Rejoindre la plateforme</a>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="container">
-    <h3><strong>KIDAR DIGITAL LEARNING</strong></h3>
-    <p>Learn Today. Build Tomorrow.</p>
-    <p>Contact : kidaribrahim229@gmail.com</p>
-    <p>© 2026 KIDAR DIGITAL LEARNING. Tous droits réservés.</p>
-  </div>
-</footer>
-
+:root{--bg:#061426;--panel:#102b49;--green:#16e6a0;--cyan:#16c9ff;--white:#f4f8ff;--muted:#b7c8dc;--line:rgba(63,190,255,.28)}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Arial,sans-serif;background:var(--bg);color:var(--white);line-height:1.6;overflow-x:hidden}a{text-decoration:none;color:inherit}.container{width:min(1160px,92%);margin:auto}header{background:#041020;border-bottom:1px solid var(--line)}.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-size:clamp(17px,2.5vw,25px);font-weight:900;line-height:1.05}.shield{width:44px;height:48px;display:grid;place-items:center;border:3px solid var(--green);color:var(--green);clip-path:polygon(50% 0,100% 20%,90% 78%,50% 100%,10% 78%,0 20%);font-size:24px}.brand b{display:block;color:var(--green)}#lang{background:#102944;color:white;border:1px solid #31516f;border-radius:10px;padding:11px}nav{background:#0a1c32;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}.nav-inner{display:flex;justify-content:center;gap:clamp(14px,3vw,38px);padding:14px 0;flex-wrap:wrap}nav a{font-weight:bold;font-size:15px}nav a:hover{color:var(--green)}.hero{position:relative;isolation:isolate;overflow:hidden;padding:60px 0 42px;background:radial-gradient(ellipse at 78% 45%,rgba(0,153,255,.25),transparent 42%),linear-gradient(110deg,#061426,#08233d 70%,#031322)}.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(22,201,255,.2);border-radius:50%;width:540px;height:540px;right:-100px;top:-120px;animation:orbit 28s linear infinite}.hero:after{width:420px;height:420px;right:-40px;top:-60px;border-style:dashed;animation-direction:reverse}@keyframes orbit{to{transform:rotate(360deg)}}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px}.eyebrow{color:var(--green);font-weight:800;letter-spacing:3px;margin-bottom:15px}.hero h1{font-size:clamp(39px,6vw,68px);line-height:1.03;margin-bottom:18px}.hero h1 span{display:block;color:var(--green)}.hero-copy{font-size:clamp(17px,2vw,21px);color:#d3e2f2;max-width:610px;margin-bottom:25px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:11px;background:var(--green);color:#032033;font-weight:800;border:1px solid var(--green);cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #16e6a033}.btn-outline{background:transparent;color:white;border-color:#5a7896}.robot-wrap{min-height:330px;display:grid;place-items:center;position:relative}.robot-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#009dff44;filter:blur(45px)}.robot{position:relative;width:min(340px,90%);height:300px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 15px 25px #00aaff44)}@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-15px) rotate(1deg)}}.robot svg{width:100%;height:100%}.stats{background:#0b2039;border-block:1px solid var(--line);padding:20px 0}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:12px}.stat{border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{display:block;color:var(--green);font-size:28px}.stat span{color:var(--muted)}.section{padding:62px 0}.section-title{text-align:center;font-size:clamp(28px,4vw,40px);margin-bottom:8px}.section-subtitle{text-align:center;color:var(--muted);max-width:760px;margin:0 auto 30px;font-size:17px}.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:linear-gradient(160deg,#102b4a,#0a1d34);border:1px solid #245176;border-radius:16px;overflow:hidden;transition:.28s;box-shadow:0 10px 28px #0003}.card:hover{transform:translateY(-7px);border-color:var(--green);box-shadow:0 15px 35px #00b4ff24}.card img{width:100%;height:155px;object-fit:cover;display:block}.card-content{padding:18px}.level{display:inline-block;background:#16e6a026;color:var(--green);font-size:12px;font-weight:bold;padding:4px 10px;border-radius:20px;margin-bottom:9px}.card h3{font-size:19px;margin-bottom:6px}.card p{font-size:14px;color:var(--muted);min-height:44px}.course-link{display:inline-block;color:var(--green);font-weight:bold;margin-top:12px}.why{background:linear-gradient(110deg,#0a1c31,#0d2946);border-block:1px solid var(--line)}.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.why-card{text-align:center;padding:24px 18px;background:#091c31b3;border:1px solid var(--line);border-radius:14px}.why-icon{font-size:34px}.why-card h3{color:var(--green);margin:8px 0}.why-card p{color:var(--muted);font-size:14px}#student{scroll-margin-top:75px}#student-auth{max-width:680px;margin:auto;background:linear-gradient(145deg,#102b49,#091a2e);border:1px solid #285477;border-radius:18px;padding:27px;box-shadow:0 12px 35px #0004}#student-auth h3{color:var(--green);margin:14px 0}#student-auth input{width:100%;padding:14px;margin:7px 0;background:#07182a;color:white;border:1px solid #34516e;border-radius:9px;font-size:15px}#student-auth input:focus{outline:2px solid var(--cyan)}.auth-buttons{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}.auth-buttons button{flex:1}#authMessage,#studentStatus{margin-top:13px;color:var(--green);overflow-wrap:anywhere}.cta{text-align:center;padding:48px 15px;background:radial-gradient(ellipse at left,#064c69,#071a30 65%)}.cta h2{font-size:clamp(25px,4vw,36px);margin-bottom:8px}.cta p{color:var(--muted);margin-bottom:20px}footer{background:#030d19;border-top:1px solid var(--line);padding:28px 12px;text-align:center;color:var(--muted)}footer strong{color:var(--green)}footer p{margin-top:6px;font-size:14px}[hidden]{display:none!important}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.robot-wrap{min-height:270px}.robot{height:260px}.courses{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.header-inner{padding:12px 0;flex-wrap:wrap}.brand{font-size:17px}.shield{width:36px;height:40px}nav{position:relative}.nav-inner{gap:12px 18px;padding:13px 0}nav a{font-size:13px}.hero{padding:45px 0 28px}.hero h1{font-size:42px}.robot-wrap{min-height:225px}.robot{height:220px}.stats-grid{gap:5px}.stat strong{font-size:22px}.stat span{font-size:12px}.section{padding:46px 0}.courses,.why-grid{grid-template-columns:1fr}.card img{height:180px}#student-auth{padding:20px 15px}.actions .btn{width:100%}}
+</style></head><body>
+<header><div class="container header-inner"><a class="brand" href="#home"><span class="shield">♙</span><span>KIDAR DIGITAL<b>LEARNING</b></span></a><select id="lang" onchange="translatePage()" aria-label="Choisir la langue"><option value="fr">Français</option><option value="en">English</option><option value="so">Somali</option><option value="ar">العربية</option></select></div></header>
+<nav><div class="container nav-inner"><a href="#home" data-i18n="navHome">Accueil</a><a href="#courses" data-i18n="navCourses">Formations</a><a href="#why" data-i18n="navWhy">À propos</a><a href="#student" data-i18n="navStudent">Espace étudiant</a><a href="#contact" data-i18n="navContact">Contact</a></div></nav>
+<main>
+<section class="hero" id="home"><div class="container hero-grid"><div><div class="eyebrow">LEARN TODAY. BUILD TOMORROW.</div><h1>KIDAR DIGITAL <span>LEARNING</span></h1><p class="hero-copy" id="description">Développez vos compétences en informatique, réseaux et cybersécurité avec nos formations.</p><div class="actions"><a href="#courses" class="btn" data-i18n="start">🚀 Découvrir nos formations</a><a href="#student" class="btn btn-outline" data-i18n="join">Rejoindre la plateforme →</a></div></div>
+<div class="robot-wrap"><div class="robot-glow"></div><div class="robot"><svg viewBox="0 0 360 330" role="img" aria-label="Robot futuriste animé"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5fbff"/><stop offset=".48" stop-color="#8caecb"/><stop offset="1" stop-color="#315777"/></linearGradient><linearGradient id="blue"><stop stop-color="#1be5ff"/><stop offset="1" stop-color="#1267d9"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="180" cy="165" r="128" fill="none" stroke="#11caff" stroke-opacity=".3" stroke-dasharray="5 9"/><path d="M82 250Q180 290 278 250" fill="none" stroke="#16e6a0" stroke-opacity=".6" stroke-width="3"/><path d="M122 95Q180 50 238 95L253 205Q250 235 220 245H140Q110 235 107 205Z" fill="url(#metal)" stroke="#d7f3ff" stroke-width="4"/><rect x="115" y="91" width="130" height="105" rx="35" fill="url(#metal)" stroke="#d8f5ff" stroke-width="4"/><rect x="128" y="119" width="104" height="43" rx="20" fill="#06182c" stroke="#23d8ff" stroke-width="3"/><path d="M145 141q12-11 24 0m22 0q12-11 24 0" fill="none" stroke="#25e7ff" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/><path d="M108 129l-21 14 7 35 22-3m136-46 21 14-7 35-22-3" fill="url(#metal)" stroke="#9edaff" stroke-width="4"/><path d="M147 198l-7 39 40 22 40-22-7-39" fill="#163c60" stroke="#7edfff" stroke-width="3"/><path d="M151 214l29 17 29-17" fill="none" stroke="#16e6a0" stroke-width="5"/><path d="M142 246l-29 34 15 18 38-28m52-24 29 34-15 18-38-28" fill="url(#metal)" stroke="#9edaff" stroke-width="4"/><path d="M122 278l-19 23m135-23 19 23" stroke="#16dfff" stroke-width="9" stroke-linecap="round"/><path d="M180 69V48m-9 1q9-14 18 0" fill="none" stroke="#16e6a0" stroke-width="5"/><circle cx="180" cy="31" r="8" fill="#16e6a0" filter="url(#glow)"/></svg></div></div></div></section>
+<section class="stats"><div class="container stats-grid"><div class="stat"><strong>04</strong><span data-i18n="stat1">Domaines de formation</span></div><div class="stat"><strong>24/7</strong><span data-i18n="stat2">Accès à la plateforme</span></div><div class="stat"><strong>4</strong><span data-i18n="stat3">Langues disponibles</span></div></div></section>
+<section class="section" id="courses"><div class="container"><h2 class="section-title" data-i18n="coursesTitle">Nos formations</h2><p class="section-subtitle" data-i18n="coursesDesc">Explorez nos domaines de formation et développez vos compétences numériques.</p><div class="courses">
+<article class="card"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=85" alt="Code informatique" loading="lazy"><div class="card-content"><span class="level">Débutant</span><h3 data-i18n="programming">Programmation</h3><p>HTML, CSS, JavaScript et Python.</p><a href="programmation.html" class="course-link">Découvrir →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=85" alt="Infrastructure réseau" loading="lazy"><div class="card-content"><span class="level">Débutant</span><h3 data-i18n="network">Réseaux informatiques</h3><p>Cisco, Linux, routage et VLAN.</p><a href="reseaux.html" class="course-link">Découvrir →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=85" alt="Cybersécurité" loading="lazy"><div class="card-content"><span class="level">Intermédiaire</span><h3 data-i18n="cyber">Cybersécurité</h3><p>Sécurité des systèmes et des réseaux.</p><a href="cybersecurite.html" class="course-link">Découvrir →</a><a href="mois-1.html" class="course-link">📘 Commencer le cours – Mois 1 →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Formation numérique" loading="lazy"><div class="card-content"><span class="level">Débutant</span><h3 data-i18n="digital">Formation numérique</h3><p>Outils numériques et compétences professionnelles.</p><a href="formation-numerique.html" class="course-link">Découvrir →</a></div></article></div></div></section>
+<section class="section why" id="why"><div class="container"><h2 class="section-title" data-i18n="whyTitle">Pourquoi choisir KIDAR DIGITAL LEARNING ?</h2><p class="section-subtitle" data-i18n="whyDesc">Une plateforme conçue pour accompagner votre apprentissage.</p><div class="why-grid"><div class="why-card"><div class="why-icon">🎓</div><h3 data-i18n="feature1">Apprentissage</h3><p data-i18n="feature1Desc">Apprenez progressivement avec des cours organisés.</p></div><div class="why-card"><div class="why-icon">💻</div><h3 data-i18n="feature2">Pratique</h3><p data-i18n="feature2Desc">Développez vos connaissances avec des exercices.</p></div><div class="why-card"><div class="why-icon">🌍</div><h3 data-i18n="feature3">Accessibilité</h3><p data-i18n="feature3Desc">Consultez notre plateforme sur téléphone ou ordinateur.</p></div></div></div></section>
+<section class="section" id="student"><div class="container"><h2 class="section-title" data-i18n="studentTitle">Espace étudiant</h2><p class="section-subtitle" data-i18n="studentDesc">Créez votre compte ou connectez-vous pour accéder aux cours.</p><div id="student-auth"><h3 data-i18n="registerTitle">Créer un compte</h3><input id="studentName" type="text" placeholder="Nom complet" autocomplete="name"><input id="studentEmail" type="email" placeholder="Adresse e-mail" autocomplete="email"><input id="studentPassword" type="password" placeholder="Mot de passe (6 caractères minimum)" minlength="6" autocomplete="new-password"><button id="registerBtn" class="btn" type="button">Créer mon compte</button><h3 data-i18n="loginTitle">Déjà inscrit ? Connectez-vous</h3><input id="loginEmail" type="email" placeholder="Votre adresse e-mail" autocomplete="email"><input id="loginPassword" type="password" placeholder="Votre mot de passe" autocomplete="current-password"><div class="auth-buttons"><button id="loginBtn" class="btn" type="button">Se connecter</button><button id="logoutBtn" class="btn btn-outline" type="button" hidden>Se déconnecter</button></div><p id="authMessage" aria-live="polite"></p><p id="studentStatus"></p></div></div></section>
+<section class="cta"><div class="container"><h2 data-i18n="ctaTitle">Votre avenir numérique commence ici.</h2><p data-i18n="ctaDesc">Rejoignez KIDAR DIGITAL LEARNING et développez vos compétences.</p><a href="#student" class="btn" data-i18n="join">Rejoindre la plateforme →</a></div></section>
+</main><footer id="contact"><div class="container"><h3><strong>KIDAR DIGITAL LEARNING</strong></h3><p>Learn Today. Build Tomorrow.</p><p>Contact : kidaribrahim229@gmail.com</p><p>© 2026 KIDAR DIGITAL LEARNING. Tous droits réservés.</p></div></footer>
 <script>
-const translations = {
-  fr:{navHome:"Accueil",navCourses:"Formations",navWhy:"À propos",navStudent:"Espace étudiant",navContact:"Contact",description:"Développez vos compétences en informatique, réseaux et cybersécurité avec nos formations.",start:"Découvrir nos formations",stat1:"Domaines de formation",stat2:"Accès à la plateforme",stat3:"Langues disponibles",coursesTitle:"Nos formations",coursesDesc:"Explorez nos domaines de formation et développez vos compétences numériques.",programming:"Programmation",network:"Réseaux informatiques",cyber:"Cybersécurité",digital:"Formation numérique",whyTitle:"Pourquoi choisir KIDAR DIGITAL LEARNING ?",whyDesc:"Une plateforme conçue pour accompagner votre apprentissage.",feature1:"Apprentissage",feature1Desc:"Apprenez progressivement avec des cours organisés.",feature2:"Pratique",feature2Desc:"Développez vos connaissances avec des exercices.",feature3:"Accessibilité",feature3Desc:"Consultez notre plateforme sur téléphone ou ordinateur.",studentTitle:"Espace étudiant",studentDesc:"Créez votre compte ou connectez-vous pour accéder aux cours.",registerTitle:"Créer un compte",loginTitle:"Déjà inscrit ? Connectez-vous",ctaTitle:"Votre avenir numérique commence ici.",ctaDesc:"Rejoignez KIDAR DIGITAL LEARNING et développez vos compétences.",join:"Rejoindre la plateforme"},
-  en:{navHome:"Home",navCourses:"Courses",navWhy:"About",navStudent:"Student area",navContact:"Contact",description:"Develop your skills in computing, networking and cybersecurity with our courses.",start:"Explore our courses",stat1:"Training fields",stat2:"Platform access",stat3:"Available languages",coursesTitle:"Our courses",coursesDesc:"Explore our training fields and develop your digital skills.",programming:"Programming",network:"Computer Networks",cyber:"Cybersecurity",digital:"Digital Training",whyTitle:"Why choose KIDAR DIGITAL LEARNING?",whyDesc:"A platform designed to support your learning.",feature1:"Learning",feature1Desc:"Learn step by step with organized lessons.",feature2:"Practice",feature2Desc:"Develop your knowledge through exercises.",feature3:"Accessibility",feature3Desc:"Access our platform on your phone or computer.",studentTitle:"Student Area",studentDesc:"Create an account or sign in to access courses.",registerTitle:"Create an account",loginTitle:"Already registered? Sign in",ctaTitle:"Your digital future starts here.",ctaDesc:"Join KIDAR DIGITAL LEARNING and develop your skills.",join:"Join the platform"},
-  so:{navHome:"Bogga hore",navCourses:"Koorsooyinka",navWhy:"Nagu saabsan",navStudent:"Ardayga",navContact:"Xiriir",description:"Kobci aqoontaada kombiyuutarka, shabakadaha iyo amniga internetka.",start:"Eeg koorsooyinka",stat1:"Qaybaha waxbarashada",stat2:"Helitaanka madasha",stat3:"Luqadaha la heli karo",coursesTitle:"Koorsooyinkeena",coursesDesc:"Baro xirfado cusub oo dhanka tiknoolajiyadda ah.",programming:"Barnaamij samayn",network:"Shabakadaha kombiyuutarka",cyber:"Amniga internetka",digital:"Tababarka dhijitaalka ah",whyTitle:"Maxaad u dooranaysaa KIDAR DIGITAL LEARNING?",whyDesc:"Madashan waxaa loo sameeyay inay kaa caawiso waxbarashada.",feature1:"Waxbarasho",feature1Desc:"Si tartiib ah u baro casharro habaysan.",feature2:"Tababar",feature2Desc:"Kobci aqoontaada adigoo samaynaya layliyo.",feature3:"Helitaan",feature3Desc:"Ku isticmaal telefoon ama kombiyuutar.",studentTitle:"Qaybta ardayga",studentDesc:"Samee akoon ama gal si aad u hesho casharrada.",registerTitle:"Samee akoon",loginTitle:"Hore ma u diiwaangashan tahay? Gal",ctaTitle:"Mustaqbalkaaga dhijitaalka ah halkan ayuu ka bilaabmaa.",ctaDesc:"Ku soo biir KIDAR DIGITAL LEARNING.",join:"Ku soo biir madasha"},
-  ar:{navHome:"الرئيسية",navCourses:"الدورات",navWhy:"من نحن",navStudent:"منطقة الطلاب",navContact:"اتصل بنا",description:"طور مهاراتك في الحاسوب والشبكات والأمن السيبراني من خلال دوراتنا.",start:"اكتشف دوراتنا",stat1:"مجالات التدريب",stat2:"الوصول إلى المنصة",stat3:"اللغات المتاحة",coursesTitle:"دوراتنا",coursesDesc:"اكتشف مجالات التدريب وطور مهاراتك الرقمية.",programming:"البرمجة",network:"شبكات الحاسوب",cyber:"الأمن السيبراني",digital:"التدريب الرقمي",whyTitle:"لماذا تختار KIDAR DIGITAL LEARNING؟",whyDesc:"منصة مصممة لدعم تعلمك.",feature1:"التعلم",feature1Desc:"تعلم تدريجياً من خلال دروس منظمة.",feature2:"التطبيق",feature2Desc:"طور معرفتك من خلال التمارين.",feature3:"سهولة الوصول",feature3Desc:"استخدم المنصة عبر الهاتف أو الكمبيوتر.",studentTitle:"منطقة الطلاب",studentDesc:"أنشئ حساباً أو سجل الدخول للوصول إلى الدورات.",registerTitle:"إنشاء حساب",loginTitle:"لديك حساب بالفعل؟ سجل الدخول",ctaTitle:"مستقبلك الرقمي يبدأ هنا.",ctaDesc:"انضم إلى KIDAR DIGITAL LEARNING وطور مهاراتك.",join:"انضم إلى المنصة"}
-};
-function translatePage(){
-  const lang=document.getElementById("lang").value;
-  const data=translations[lang];
-  document.documentElement.lang=lang;
-  document.body.dir=lang==="ar"?"rtl":"ltr";
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key=el.dataset.i18n;
-    if(data[key]) el.textContent=data[key];
-  });
-  document.getElementById("description").textContent=data.description;
-}
+const translations={
+fr:{navHome:"Accueil",navCourses:"Formations",navWhy:"À propos",navStudent:"Espace étudiant",navContact:"Contact",description:"Développez vos compétences en informatique, réseaux et cybersécurité avec nos formations.",start:"🚀 Découvrir nos formations",join:"Rejoindre la plateforme →",stat1:"Domaines de formation",stat2:"Accès à la plateforme",stat3:"Langues disponibles",coursesTitle:"Nos formations",coursesDesc:"Explorez nos domaines de formation et développez vos compétences numériques.",programming:"Programmation",network:"Réseaux informatiques",cyber:"Cybersécurité",digital:"Formation numérique",whyTitle:"Pourquoi choisir KIDAR DIGITAL LEARNING ?",whyDesc:"Une plateforme conçue pour accompagner votre apprentissage.",feature1:"Apprentissage",feature1Desc:"Apprenez progressivement avec des cours organisés.",feature2:"Pratique",feature2Desc:"Développez vos connaissances avec des exercices.",feature3:"Accessibilité",feature3Desc:"Consultez notre plateforme sur téléphone ou ordinateur.",studentTitle:"Espace étudiant",studentDesc:"Créez votre compte ou connectez-vous pour accéder aux cours.",registerTitle:"Créer un compte",loginTitle:"Déjà inscrit ? Connectez-vous",ctaTitle:"Votre avenir numérique commence ici.",ctaDesc:"Rejoignez KIDAR DIGITAL LEARNING et développez vos compétences."},
+en:{navHome:"Home",navCourses:"Courses",navWhy:"About",navStudent:"Student area",navContact:"Contact",description:"Develop your skills in computing, networking and cybersecurity with our courses.",start:"🚀 Explore our courses",join:"Join the platform →",stat1:"Training fields",stat2:"Platform access",stat3:"Available languages",coursesTitle:"Our courses",coursesDesc:"Explore our training fields and develop your digital skills.",programming:"Programming",network:"Computer Networks",cyber:"Cybersecurity",digital:"Digital Training",whyTitle:"Why choose KIDAR DIGITAL LEARNING?",whyDesc:"A platform designed to support your learning.",feature1:"Learning",feature1Desc:"Learn step by step with organized lessons.",feature2:"Practice",feature2Desc:"Develop your knowledge through exercises.",feature3:"Accessibility",feature3Desc:"Access our platform on your phone or computer.",studentTitle:"Student Area",studentDesc:"Create an account or sign in to access courses.",registerTitle:"Create an account",loginTitle:"Already registered? Sign in",ctaTitle:"Your digital future starts here.",ctaDesc:"Join KIDAR DIGITAL LEARNING and develop your skills."},
+so:{navHome:"Bogga hore",navCourses:"Koorsooyinka",navWhy:"Nagu saabsan",navStudent:"Qaybta ardayga",navContact:"Xiriir",description:"Kobci aqoontaada kombiyuutarka, shabakadaha iyo amniga internetka.",start:"🚀 Eeg koorsooyinka",join:"Ku soo biir madasha →",stat1:"Qaybaha waxbarashada",stat2:"Helitaanka madasha",stat3:"Luqadaha la heli karo",coursesTitle:"Koorsooyinkeena",coursesDesc:"Baro xirfado cusub oo dhanka tiknoolajiyadda ah.",programming:"Barnaamij samayn",network:"Shabakadaha kombiyuutarka",cyber:"Amniga internetka",digital:"Tababarka dhijitaalka ah",whyTitle:"Maxaad u dooranaysaa KIDAR DIGITAL LEARNING?",whyDesc:"Madashan waxaa loo sameeyay inay kaa caawiso waxbarashada.",feature1:"Waxbarasho",feature1Desc:"Si tartiib ah u baro casharro habaysan.",feature2:"Tababar",feature2Desc:"Kobci aqoontaada adigoo samaynaya layliyo.",feature3:"Helitaan",feature3Desc:"Ku isticmaal telefoon ama kombiyuutar.",studentTitle:"Qaybta ardayga",studentDesc:"Samee akoon ama gal si aad u hesho casharrada.",registerTitle:"Samee akoon",loginTitle:"Hore ma u diiwaangashan tahay? Gal",ctaTitle:"Mustaqbalkaaga dhijitaalka ah halkan ayuu ka bilaabmaa.",ctaDesc:"Ku soo biir KIDAR DIGITAL LEARNING."},
+ar:{navHome:"الرئيسية",navCourses:"الدورات",navWhy:"من نحن",navStudent:"منطقة الطلاب",navContact:"اتصل بنا",description:"طور مهاراتك في الحاسوب والشبكات والأمن السيبراني من خلال دوراتنا.",start:"🚀 اكتشف دوراتنا",join:"انضم إلى المنصة ←",stat1:"مجالات التدريب",stat2:"الوصول إلى المنصة",stat3:"اللغات المتاحة",coursesTitle:"دوراتنا",coursesDesc:"اكتشف مجالات التدريب وطور مهاراتك الرقمية.",programming:"البرمجة",network:"شبكات الحاسوب",cyber:"الأمن السيبراني",digital:"التدريب الرقمي",whyTitle:"لماذا تختار KIDAR DIGITAL LEARNING؟",whyDesc:"منصة مصممة لدعم تعلمك.",feature1:"التعلم",feature1Desc:"تعلم تدريجياً من خلال دروس منظمة.",feature2:"التطبيق",feature2Desc:"طور معرفتك من خلال التمارين.",feature3:"سهولة الوصول",feature3Desc:"استخدم المنصة عبر الهاتف أو الكمبيوتر.",studentTitle:"منطقة الطلاب",studentDesc:"أنشئ حساباً أو سجل الدخول للوصول إلى الدورات.",registerTitle:"إنشاء حساب",loginTitle:"لديك حساب بالفعل؟ سجل الدخول",ctaTitle:"مستقبلك الرقمي يبدأ هنا.",ctaDesc:"انضم إلى KIDAR DIGITAL LEARNING وطور مهاراتك."}};
+function translatePage(){const lang=document.getElementById('lang').value,data=translations[lang];document.documentElement.lang=lang;document.body.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(data[key])el.textContent=data[key]});document.getElementById('description').textContent=data.description;}
 </script>
-
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script>
-const firebaseConfig={
-  apiKey:"AIzaSyAgv6sBweQoX9i2JrkHi2wylRC5TzAAafM",
-  authDomain:"kidar-digital-learning.firebaseapp.com",
-  projectId:"kidar-digital-learning",
-  storageBucket:"kidar-digital-learning.firebasestorage.app",
-  messagingSenderId:"249824117699",
-  appId:"1:249824117699:web:19e45a868808f68a787376",
-  measurementId:"G-2HZ87CHQFR"
-};
-if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const message=document.getElementById("authMessage");
-const status=document.getElementById("studentStatus");
-function showError(error){
-  const errors={
-    "auth/email-already-in-use":"Cette adresse e-mail possède déjà un compte.",
-    "auth/invalid-email":"Adresse e-mail invalide.",
-    "auth/weak-password":"Choisissez un mot de passe plus sécurisé.",
-    "auth/invalid-credential":"E-mail ou mot de passe incorrect.",
-    "auth/network-request-failed":"Problème de connexion Internet.",
-    "auth/too-many-requests":"Trop de tentatives. Réessayez plus tard."
-  };
-  message.textContent=errors[error.code]||"Une erreur est survenue. Vérifiez votre connexion et réessayez.";
-}
-document.getElementById("registerBtn").addEventListener("click",async()=>{
-  const name=document.getElementById("studentName").value.trim();
-  const email=document.getElementById("studentEmail").value.trim();
-  const password=document.getElementById("studentPassword").value;
-  if(!name||!email||password.length<6){message.textContent="Remplissez tous les champs. Mot de passe : 6 caractères minimum.";return;}
-  message.textContent="Création du compte en cours...";
-  try{
-    const credential=await auth.createUserWithEmailAndPassword(email,password);
-    await credential.user.updateProfile({displayName:name});
-    message.textContent="Compte créé avec succès ! Bienvenue "+name;
-  }catch(error){showError(error);}
-});
-document.getElementById("loginBtn").addEventListener("click",async()=>{
-  const email=document.getElementById("loginEmail").value.trim();
-  const password=document.getElementById("loginPassword").value;
-  if(!email||!password){message.textContent="Entrez votre adresse e-mail et votre mot de passe.";return;}
-  message.textContent="Connexion en cours...";
-  try{await auth.signInWithEmailAndPassword(email,password);message.textContent="Connexion réussie !";}
-  catch(error){showError(error);}
-});
-document.getElementById("logoutBtn").addEventListener("click",async()=>{
-  try{await auth.signOut();message.textContent="Vous êtes déconnecté.";}
-  catch(error){showError(error);}
-});
-auth.onAuthStateChanged(user=>{
-  const logoutBtn=document.getElementById("logoutBtn");
-  const loginBtn=document.getElementById("loginBtn");
-  const registerBtn=document.getElementById("registerBtn");
-  if(user){
-    status.textContent="Connecté : "+(user.displayName||user.email);
-    logoutBtn.hidden=false;loginBtn.hidden=true;registerBtn.hidden=true;
-  }else{
-    status.textContent="Vous n'êtes pas connecté.";
-    logoutBtn.hidden=true;loginBtn.hidden=false;registerBtn.hidden=false;
-  }
-});
-document.querySelectorAll(".course-link").forEach(link=>{
-  link.addEventListener("click",event=>{
-    event.preventDefault();
-    if(!auth.currentUser){
-      message.textContent="Veuillez créer un compte ou vous connecter avant d'accéder aux cours.";
-      document.getElementById("student").scrollIntoView({behavior:"smooth"});
-      return;
-    }
-    window.location.href=link.getAttribute("href");
-  });
-});
-</script>
-</body>
-</html>
+const firebaseConfig={apiKey:"AIzaSyAgv6sBweQoX9i2JrkHi2wylRC5TzAAafM",authDomain:"kidar-digital-learning.firebaseapp.com",projectId:"kidar-digital-learning",storageBucket:"kidar-digital-learning.firebasestorage.app",messagingSenderId:"249824117699",appId:"1:249824117699:web:19e45a868808f68a787376",measurementId:"G-2HZ87CHQFR"};
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),message=document.getElementById('authMessage'),status=document.getElementById('studentStatus');
+function showError(error){const errors={'auth/email-already-in-use':'Cette adresse e-mail possède déjà un compte.','auth/invalid-email':'Adresse e-mail invalide.','auth/weak-password':'Choisissez un mot de passe plus sécurisé.','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/network-request-failed':'Problème de connexion Internet.','auth/too-many-requests':'Trop de tentatives. Réessayez plus tard.'};message.textContent=errors[error.code]||'Une erreur est survenue. Vérifiez votre connexion et réessayez.';}
+document.getElementById('registerBtn').addEventListener('click',async()=>{const name=document.getElementById('studentName').value.trim(),email=document.getElementById('studentEmail').value.trim(),password=document.getElementById('studentPassword').value;if(!name||!email||password.length<6){message.textContent='Remplissez tous les champs. Mot de passe : 6 caractères minimum.';return;}message.textContent='Création du compte en cours...';try{const credential=await auth.createUserWithEmailAndPassword(email,password);await credential.user.updateProfile({displayName:name});message.textContent='Compte créé avec succès ! Bienvenue '+name;}catch(error){showError(error);}});
+document.getElementById('loginBtn').addEventListener('click',async()=>{const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;if(!email||!password){message.textContent='Entrez votre adresse e-mail et votre mot de passe.';return;}message.textContent='Connexion en cours...';try{await auth.signInWithEmailAndPassword(email,password);message.textContent='Connexion réussie !';}catch(error){showError(error);}});
+document.getElementById('logoutBtn').addEventListener('click',async()=>{try{await auth.signOut();message.textContent='Vous êtes déconnecté.';}catch(error){showError(error);}});
+auth.onAuthStateChanged(user=>{const logout=document.getElementById('logoutBtn'),login=document.getElementById('loginBtn'),register=document.getElementById('registerBtn');if(user){status.textContent='Connecté : '+(user.displayName||user.email);logout.hidden=false;login.hidden=true;register.hidden=true;}else{status.textContent="Vous n'êtes pas connecté.";logout.hidden=true;login.hidden=false;register.hidden=false;}});
+document.querySelectorAll('.course-link').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();if(!auth.currentUser){message.textContent='Veuillez créer un compte ou vous connecter avant d’accéder aux cours.';document.getElementById('student').scrollIntoView({behavior:'smooth'});return;}window.location.href=link.getAttribute('href');}));
+</script></body></html>
