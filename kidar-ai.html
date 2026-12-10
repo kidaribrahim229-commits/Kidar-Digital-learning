@@ -29,3 +29,118 @@
   <span class="kidar-ai-icon">🤖</span>
   <span>KIDAR AI</span>
 </a>
+
+ id="messages">
+      <div class="message bot" id="welcomeMessage">
+        Bonjour ! 👋 Je suis KIDAR AI. Pose-moi une question sur tes cours, la programmation ou les langues.
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input
+        type="text"
+        id="question"
+        placeholder="Écris ta question ici..."
+        onkeydown="if(event.key==='Enter') sendMessage()"
+      >
+      <button onclick="sendMessage()" id="sendButton">Envoyer</button>
+    </div>
+  </section>
+
+  <p class="note" id="notice">
+    Version de démonstration : les réponses automatiques sont limitées.
+    La connexion à une véritable intelligence artificielle sera ajoutée
+    avec un serveur sécurisé.
+  </p>
+
+</main>
+
+<footer>
+  © 2026 KIDAR DIGITAL LEARNING — Learn Today. Build Tomorrow.
+</footer>
+
+<script>
+const translations = {
+  fr: {
+    title: "🤖 Discussion avec KIDAR AI",
+    welcome: "Bonjour ! 👋 Je suis KIDAR AI. Pose-moi une question sur tes cours, la programmation ou les langues.",
+    placeholder: "Écris ta question ici...",
+    send: "Envoyer",
+    notice: "Version de démonstration : les réponses automatiques sont limitées. La connexion à une véritable intelligence artificielle sera ajoutée avec un serveur sécurisé.",
+    empty: "Écris d'abord une question.",
+    reply: "Merci pour ta question ! Je suis actuellement en version de démonstration. La connexion à l'intelligence artificielle sera ajoutée prochainement. Tu pourras alors obtenir des explications de cours, de l'aide en programmation et des traductions."
+  },
+  en: {
+    title: "🤖 Chat with KIDAR AI",
+    welcome: "Hello! 👋 I am KIDAR AI. Ask me about courses, programming or languages.",
+    placeholder: "Write your question here...",
+    send: "Send",
+    notice: "Demo version: automatic answers are limited. A secure AI connection will be added later.",
+    empty: "Please write a question first.",
+    reply: "Thank you for your question! I am currently in demo mode. A real AI connection will be added soon."
+  },
+  so: {
+    title: "🤖 La sheekayso KIDAR AI",
+    welcome: "Salaan! 👋 Waxaan ahay KIDAR AI. I weydii su'aal ku saabsan casharrada, barnaamijyada ama luqadaha.",
+    placeholder: "Halkan ku qor su'aashaada...",
+    send: "Dir",
+    notice: "Nooca tijaabada ah: jawaabaha waa xaddidan yihiin. AI dhab ah ayaa lagu xiri doonaa server ammaan ah.",
+    empty: "Fadlan marka hore qor su'aal.",
+    reply: "Waad ku mahadsan tahay su'aashaada! Hadda waxaan ku jiraa nooca tijaabada ah. AI dhab ah ayaa dhowaan lagu xiri doonaa."
+  },
+  ar: {
+    title: "🤖 المحادثة مع KIDAR AI",
+    welcome: "مرحباً! 👋 أنا KIDAR AI. اسألني عن الدروس أو البرمجة أو اللغات.",
+    placeholder: "اكتب سؤالك هنا...",
+    send: "إرسال",
+    notice: "هذه نسخة تجريبية. سيتم ربط الذكاء الاصطناعي الحقيقي لاحقاً عبر خادم آمن.",
+    empty: "يرجى كتابة سؤال أولاً.",
+    reply: "شكراً على سؤالك! أنا حالياً في النسخة التجريبية. ستتم إضافة اتصال حقيقي بالذكاء الاصطناعي قريباً."
+  }
+};
+
+function changeLanguage() {
+  const lang = document.getElementById("language").value;
+  const t = translations[lang];
+
+  document.getElementById("chatTitle").textContent = t.title;
+  document.getElementById("welcomeMessage").textContent = t.welcome;
+  document.getElementById("question").placeholder = t.placeholder;
+  document.getElementById("sendButton").textContent = t.send;
+  document.getElementById("notice").textContent = t.notice;
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+}
+
+function sendMessage() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+  const lang = document.getElementById("language").value;
+  const question = input.value.trim();
+
+  if (!question) {
+    alert(translations[lang].empty);
+    return;
+  }
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = question;
+  messages.appendChild(userMessage);
+
+  input.value = "";
+
+  const botMessage = document.createElement("div");
+  botMessage.className = "message bot";
+  botMessage.textContent = translations[lang].reply;
+  messages.appendChild(botMessage);
+
+  messages.scrollTop = messages.scrollHeight;
+}
+
+changeLanguage();
+</script>
+
+</body>
+</html>
