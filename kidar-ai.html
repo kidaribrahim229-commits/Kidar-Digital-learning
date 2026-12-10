@@ -1,38 +1,273 @@
 
-/* KIDAR AI - Bouton flottant */
-.kidar-ai-button{
-  position:fixed;
-  right:18px;
-  bottom:20px;
-  z-index:1000;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:13px 18px;
-  border-radius:40px;
-  background:linear-gradient(135deg,#16e6a0,#16c9ff);
-  color:#061426;
-  font-weight:900;
-  box-shadow:0 5px 25px #16c9ff55;
-  border:2px solid #ffffff55;
-  transition:.25s;
-}
-.kidar-ai-button:hover{
-  transform:translateY(-4px);
-  box-shadow:0 8px 30px #16c9ff88;
-}
-.kidar-ai-icon{
-  font-size:25px;
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061426">
+<meta name="description" content="KIDAR AI, votre assistant numérique pour apprendre.">
+<title>KIDAR AI - Assistant intelligent</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-<a href="kidar-ai.html" class="kidar-ai-button" aria-label="Ouvrir KIDAR AI">
-  <span class="kidar-ai-icon">🤖</span>
-  <span>KIDAR AI</span>
-</a>
+body {
+  font-family: Arial, sans-serif;
+  background: #061426;
+  color: #f4f8ff;
+  min-height: 100vh;
+}
 
- id="messages">
+header {
+  background: #041020;
+  border-bottom: 1px solid #245176;
+  padding: 15px;
+}
+
+.header-inner {
+  max-width: 950px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  color: #16e6a0;
+}
+
+.logo span {
+  color: white;
+}
+
+.home-link {
+  color: #16e6a0;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px 15px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 25px 5px;
+}
+
+.robot {
+  font-size: 65px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  color: #16e6a0;
+  font-size: clamp(27px, 6vw, 40px);
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #b7c8dc;
+  line-height: 1.6;
+}
+
+.language-box {
+  display: flex;
+  justify-content: flex-end;
+  margin: 15px 0;
+}
+
+select {
+  background: #102b49;
+  color: white;
+  border: 1px solid #16e6a0;
+  border-radius: 9px;
+  padding: 11px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.feature {
+  background: #102b49;
+  border: 1px solid #245176;
+  border-radius: 12px;
+  padding: 15px 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.chat {
+  background: #102b49;
+  border: 1px solid #245176;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.chat-title {
+  padding: 16px;
+  color: #16e6a0;
+  font-weight: bold;
+  border-bottom: 1px solid #245176;
+}
+
+.messages {
+  height: 350px;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  max-width: 90%;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bot {
+  background: #193c5e;
+  margin-right: auto;
+}
+
+.user {
+  background: #087d67;
+  margin-left: auto;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #245176;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #34516e;
+  background: #061426;
+  color: white;
+  outline: none;
+}
+
+input:focus {
+  border-color: #16e6a0;
+}
+
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg,#16e6a0,#16c9ff);
+  color: #061426;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: .9;
+}
+
+.note {
+  color: #a9bbce;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.6;
+  margin: 17px 0;
+}
+
+footer {
+  text-align: center;
+  color: #8298b0;
+  padding: 20px;
+  font-size: 13px;
+  border-top: 1px solid #245176;
+}
+
+@media(max-width:450px) {
+  .features {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .messages {
+    height: 330px;
+  }
+
+  .input-area {
+    gap: 6px;
+  }
+
+  button {
+    padding: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">KIDAR <span>AI</span></div>
+    <a href="index.html" class="home-link" id="homeLink">← Accueil</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <div class="robot">🤖</div>
+    <h1>KIDAR AI</h1>
+    <p id="welcomeText">
+      Votre assistant numérique pour apprendre,
+      comprendre, programmer et progresser.
+    </p>
+  </section>
+
+  <div class="language-box">
+    <select id="language" onchange="changeLanguage()">
+      <option value="fr">🇫🇷 Français</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="so">🇸🇴 Somali</option>
+      <option value="ar">🇸🇦 العربية</option>
+    </select>
+  </div>
+
+  <section class="features">
+    <div class="feature" id="feature1">📚 Expliquer les cours</div>
+    <div class="feature" id="feature2">💻 Aide en programmation</div>
+    <div class="feature" id="feature3">🌍 Traduction des langues</div>
+    <div class="feature" id="feature4">🧠 Répondre aux questions</div>
+  </section>
+
+  <section class="chat">
+    <div class="chat-title" id="chatTitle">
+      🤖 Discussion avec KIDAR AI
+    </div>
+
+    <div class="messages" id="messages">
       <div class="message bot" id="welcomeMessage">
-        Bonjour ! 👋 Je suis KIDAR AI. Pose-moi une question sur tes cours, la programmation ou les langues.
+        Bonjour ! 👋 Je suis KIDAR AI.
+        Pose-moi une question sur tes cours,
+        la programmation ou les langues.
       </div>
     </div>
 
@@ -41,61 +276,89 @@
         type="text"
         id="question"
         placeholder="Écris ta question ici..."
-        onkeydown="if(event.key==='Enter') sendMessage()"
+        autocomplete="off"
       >
-      <button onclick="sendMessage()" id="sendButton">Envoyer</button>
+      <button type="button" onclick="sendMessage()" id="sendButton">
+        Envoyer
+      </button>
     </div>
   </section>
 
   <p class="note" id="notice">
-    Version de démonstration : les réponses automatiques sont limitées.
-    La connexion à une véritable intelligence artificielle sera ajoutée
-    avec un serveur sécurisé.
+    Version de démonstration. Une connexion à un véritable
+    service d'intelligence artificielle sera nécessaire
+    pour obtenir des réponses intelligentes.
   </p>
 
 </main>
 
 <footer>
-  © 2026 KIDAR DIGITAL LEARNING — Learn Today. Build Tomorrow.
+  © 2026 KIDAR DIGITAL LEARNING
+  <br>
+  Learn Today. Build Tomorrow.
 </footer>
 
 <script>
 const translations = {
   fr: {
+    home: "← Accueil",
+    welcome: "Votre assistant numérique pour apprendre, comprendre, programmer et progresser.",
+    feature1: "📚 Expliquer les cours",
+    feature2: "💻 Aide en programmation",
+    feature3: "🌍 Traduction des langues",
+    feature4: "🧠 Répondre aux questions",
     title: "🤖 Discussion avec KIDAR AI",
-    welcome: "Bonjour ! 👋 Je suis KIDAR AI. Pose-moi une question sur tes cours, la programmation ou les langues.",
+    greeting: "Bonjour ! 👋 Je suis KIDAR AI. Pose-moi une question sur tes cours, la programmation ou les langues.",
     placeholder: "Écris ta question ici...",
     send: "Envoyer",
-    notice: "Version de démonstration : les réponses automatiques sont limitées. La connexion à une véritable intelligence artificielle sera ajoutée avec un serveur sécurisé.",
     empty: "Écris d'abord une question.",
-    reply: "Merci pour ta question ! Je suis actuellement en version de démonstration. La connexion à l'intelligence artificielle sera ajoutée prochainement. Tu pourras alors obtenir des explications de cours, de l'aide en programmation et des traductions."
+    notice: "Version de démonstration. Une connexion à un véritable service d'intelligence artificielle sera nécessaire pour obtenir des réponses intelligentes.",
+    reply: "Merci pour ta question ! Je suis actuellement en version de démonstration. La connexion à une véritable intelligence artificielle sera ajoutée avec un serveur sécurisé."
   },
   en: {
+    home: "← Home",
+    welcome: "Your digital assistant to learn, understand, code and improve.",
+    feature1: "📚 Explain courses",
+    feature2: "💻 Programming help",
+    feature3: "🌍 Language translation",
+    feature4: "🧠 Answer questions",
     title: "🤖 Chat with KIDAR AI",
-    welcome: "Hello! 👋 I am KIDAR AI. Ask me about courses, programming or languages.",
+    greeting: "Hello! 👋 I am KIDAR AI. Ask me about courses, programming or languages.",
     placeholder: "Write your question here...",
     send: "Send",
-    notice: "Demo version: automatic answers are limited. A secure AI connection will be added later.",
     empty: "Please write a question first.",
-    reply: "Thank you for your question! I am currently in demo mode. A real AI connection will be added soon."
+    notice: "Demo version. A real AI service connection is needed for intelligent answers.",
+    reply: "Thank you for your question! I am currently in demo mode. A secure connection to a real AI service will be added."
   },
   so: {
+    home: "← Bogga hore",
+    welcome: "Kaaliyahaaga dhijitaalka ah ee waxbarashada iyo horumarinta aqoonta.",
+    feature1: "📚 Sharaxaadda casharrada",
+    feature2: "💻 Caawinta barnaamijyada",
+    feature3: "🌍 Turjumaadda luqadaha",
+    feature4: "🧠 Ka jawaabidda su'aalaha",
     title: "🤖 La sheekayso KIDAR AI",
-    welcome: "Salaan! 👋 Waxaan ahay KIDAR AI. I weydii su'aal ku saabsan casharrada, barnaamijyada ama luqadaha.",
+    greeting: "Salaan! 👋 Waxaan ahay KIDAR AI. I weydii su'aalo ku saabsan casharrada, barnaamijyada ama luqadaha.",
     placeholder: "Halkan ku qor su'aashaada...",
     send: "Dir",
-    notice: "Nooca tijaabada ah: jawaabaha waa xaddidan yihiin. AI dhab ah ayaa lagu xiri doonaa server ammaan ah.",
     empty: "Fadlan marka hore qor su'aal.",
-    reply: "Waad ku mahadsan tahay su'aashaada! Hadda waxaan ku jiraa nooca tijaabada ah. AI dhab ah ayaa dhowaan lagu xiri doonaa."
+    notice: "Nooca tijaabada ah. Adeeg AI dhab ah ayaa loo baahan yahay si loo helo jawaabo caqli leh.",
+    reply: "Waad ku mahadsan tahay su'aashaada! Hadda waxaan ku jiraa nooca tijaabada ah. Adeeg AI dhab ah ayaa lagu xiri doonaa server ammaan ah."
   },
   ar: {
+    home: "← الرئيسية",
+    welcome: "مساعدك الرقمي للتعلم والفهم والبرمجة والتطور.",
+    feature1: "📚 شرح الدروس",
+    feature2: "💻 المساعدة في البرمجة",
+    feature3: "🌍 ترجمة اللغات",
+    feature4: "🧠 الإجابة عن الأسئلة",
     title: "🤖 المحادثة مع KIDAR AI",
-    welcome: "مرحباً! 👋 أنا KIDAR AI. اسألني عن الدروس أو البرمجة أو اللغات.",
+    greeting: "مرحباً! 👋 أنا KIDAR AI. اسألني عن الدروس أو البرمجة أو اللغات.",
     placeholder: "اكتب سؤالك هنا...",
     send: "إرسال",
-    notice: "هذه نسخة تجريبية. سيتم ربط الذكاء الاصطناعي الحقيقي لاحقاً عبر خادم آمن.",
     empty: "يرجى كتابة سؤال أولاً.",
-    reply: "شكراً على سؤالك! أنا حالياً في النسخة التجريبية. ستتم إضافة اتصال حقيقي بالذكاء الاصطناعي قريباً."
+    notice: "هذه نسخة تجريبية. نحتاج إلى ربط خدمة ذكاء اصطناعي حقيقية للحصول على إجابات ذكية.",
+    reply: "شكراً على سؤالك! أنا حالياً في النسخة التجريبية. ستتم إضافة اتصال آمن بخدمة ذكاء اصطناعي حقيقية."
   }
 };
 
@@ -103,14 +366,20 @@ function changeLanguage() {
   const lang = document.getElementById("language").value;
   const t = translations[lang];
 
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.getElementById("homeLink").textContent = t.home;
+  document.getElementById("welcomeText").textContent = t.welcome;
+  document.getElementById("feature1").textContent = t.feature1;
+  document.getElementById("feature2").textContent = t.feature2;
+  document.getElementById("feature3").textContent = t.feature3;
+  document.getElementById("feature4").textContent = t.feature4;
   document.getElementById("chatTitle").textContent = t.title;
-  document.getElementById("welcomeMessage").textContent = t.welcome;
+  document.getElementById("welcomeMessage").textContent = t.greeting;
   document.getElementById("question").placeholder = t.placeholder;
   document.getElementById("sendButton").textContent = t.send;
   document.getElementById("notice").textContent = t.notice;
-
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 }
 
 function sendMessage() {
@@ -138,6 +407,12 @@ function sendMessage() {
 
   messages.scrollTop = messages.scrollHeight;
 }
+
+document.getElementById("question").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
+});
 
 changeLanguage();
 </script>
