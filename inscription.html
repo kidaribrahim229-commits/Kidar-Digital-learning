@@ -2,212 +2,185 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inscription - KIDAR DIGITAL LEARNING</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061426">
+<title>Inscription - KIDAR DIGITAL LEARNING</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      background: #f5f7fa;
-      color: #263445;
-      min-height: 100vh;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #172b46;
+  padding-bottom: 30px;
+}
 
-    header {
-      background: #14283d;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
+header {
+  background: #061426;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
 
-    header h2 {
-      color: #18c49a;
-      font-size: 23px;
-    }
+header h1 {
+  color: #20d6a0;
+}
 
-    .container {
-      width: 92%;
-      max-width: 520px;
-      margin: 35px auto;
-      background: white;
-      padding: 30px;
-      border-radius: 14px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-    }
+header p {
+  margin-top: 8px;
+}
 
-    h1 {
-      font-size: 32px;
-      margin-bottom: 10px;
-    }
+nav {
+  background: #102943;
+  padding: 14px;
+  text-align: center;
+}
 
-    .subtitle {
-      color: #666;
-      margin-bottom: 30px;
-      line-height: 1.5;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+}
 
-    label {
-      display: block;
-      margin: 17px 0 8px;
-      font-weight: bold;
-    }
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.08);
+}
 
-    input, select {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #ccc;
-      border-radius: 9px;
-      font-size: 16px;
-      background: white;
-    }
+h2 {
+  text-align: center;
+  color: #102943;
+  margin-bottom: 10px;
+}
 
-    input:focus, select:focus {
-      outline: 2px solid #18b98e;
-      border-color: #18b98e;
-    }
+.intro {
+  text-align: center;
+  color: #66758a;
+  margin-bottom: 25px;
+}
 
-    button {
-      width: 100%;
-      padding: 16px;
-      margin-top: 25px;
-      background: #16bd91;
-      border: none;
-      border-radius: 30px;
-      color: white;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 16px;
+  margin-bottom: 7px;
+}
 
-    button:hover {
-      background: #109b76;
-    }
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd5df;
+  border-radius: 8px;
+  font-size: 15px;
+}
 
-    .login {
-      margin-top: 25px;
-      padding: 20px;
-      text-align: center;
-      background: #f2f2f2;
-      border-radius: 9px;
-    }
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  background: #20d6a0;
+  color: #061426;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
 
-    .login a {
-      color: #16845f;
-      font-weight: bold;
-      text-decoration: none;
-    }
+.note {
+  margin-top: 18px;
+  padding: 12px;
+  background: #eaf8f3;
+  border-radius: 8px;
+  font-size: 13px;
+}
 
-    .back {
-      display: block;
-      margin-bottom: 30px;
-      color: #555;
-      text-decoration: none;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #777;
-      font-size: 13px;
-    }
-  </style>
+footer {
+  text-align: center;
+  color: #66758a;
+  padding: 20px;
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h2>KIDAR DIGITAL LEARNING</h2>
-  </header>
+<header>
+  <h1>KIDAR DIGITAL LEARNING</h1>
+  <p>Learn Today. Build Tomorrow.</p>
+</header>
 
-  <main class="container">
+<nav>
+  <a href="index.html">Accueil</a>
+  <a href="certifications.html">Certifications</a>
+</nav>
 
-    <a href="index.html" class="back">← Retour à l'accueil</a>
+<div class="container">
 
-    <h1>Bienvenue !</h1>
+<h2>Inscription des étudiants</h2>
 
-    <p class="subtitle">
-      Créez votre compte étudiant et développez
-      vos compétences numériques.
-    </p>
+<p class="intro">
+Bienvenue dans notre académie numérique.
+Remplissez le formulaire pour demander votre inscription.
+</p>
 
-    <form id="inscriptionForm">
+<form id="registrationForm">
 
-      <label for="nom">Nom complet *</label>
-      <input type="text" id="nom" name="nom"
-        placeholder="Votre nom et prénom" required>
+<label for="photo">Photo du bénéficiaire</label>
+<input type="file" id="photo" accept="image/*" required>
 
-      <label for="email">Adresse e-mail *</label>
-      <input type="email" id="email" name="email"
-        placeholder="exemple@email.com" required>
+<label for="nom">Nom</label>
+<input type="text" id="nom" required>
 
-      <label for="telephone">Téléphone *</label>
-      <input type="tel" id="telephone" name="telephone"
-        placeholder="Votre numéro" required>
+<label for="prenom">Prénom</label>
+<input type="text" id="prenom" required>
 
-      <label for="formation">Formation souhaitée *</label>
-      <select id="formation" name="formation" required>
-        <option value="">Choisir une formation</option>
-        <option value="Programmation">Programmation</option>
-        <option value="Reseaux">Réseaux informatiques</option>
-        <option value="Cybersecurite">Cybersécurité</option>
-        <option value="Linux">Linux</option>
-        <option value="Cisco">Cisco et VLAN</option>
-      </select>
+<label for="naissance">Date de naissance</label>
+<input type="date" id="naissance" required>
 
-      <label for="password">Mot de passe *</label>
-      <input type="password" id="password"
-        name="password" minlength="8"
-        placeholder="Minimum 8 caractères" required>
+<label for="email">Adresse e-mail</label>
+<input type="email" id="email" required>
 
-      <label for="confirmation">Confirmer le mot de passe *</label>
-      <input type="password" id="confirmation"
-        name="confirmation"
-        placeholder="Confirmez votre mot de passe" required>
+<label for="pays">Pays</label>
+<input type="text" id="pays" required>
 
-      <button type="submit">Créer mon compte</button>
+<label for="formation">Formation souhaitée</label>
+<select id="formation" required>
+  <option value="">Choisir une formation</option>
+  <option>Informatique générale</option>
+  <option>Réseaux informatiques</option>
+  <option>Cisco CCNA</option>
+  <option>Linux</option>
+  <option>Cybersécurité</option>
+  <option>Programmation</option>
+  <option>ICDL</option>
+  <option>CompTIA</option>
+</select>
 
-    </form>
+<button type="submit">Envoyer ma demande</button>
 
-    <div class="login">
-      Vous avez déjà un compte ?
-      <a href="connexion.html">Connexion</a>
-    </div>
+</form>
 
-  </main>
+<div class="note">
+Votre inscription est une demande de candidature.
+L'obtention d'un certificat nécessite une formation
+et une évaluation réussies.
+</div>
 
-  <footer>
-    © 2026 KIDAR DIGITAL LEARNING
-    <br> Tous droits réservés.
-  </footer>
+</div>
 
-  <script>
-    document.getElementById("inscriptionForm")
-      .addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        const password =
-          document.getElementById("password").value;
-
-        const confirmation =
-          document.getElementById("confirmation").value;
-
-        if (password !== confirmation) {
-          alert("Les mots de passe ne correspondent pas !");
-          return;
-        }
-
-        alert("Votre formulaire est prêt ! La création du compte nécessite encore Firebase.");
-
-      });
-  </script>
+<footer>
+© 2026 KIDAR DIGITAL LEARNING
+</footer>
 
 </body>
 </html>
