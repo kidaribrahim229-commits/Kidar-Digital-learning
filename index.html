@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -283,40 +282,91 @@ border-radius:14px
 .why-card h3{color:var(--green);margin:8px 0}
 .why-card p{color:var(--muted);font-size:14px}
 
+/* ESPACE ETUDIANT - GLASSMORPHISM */
 #student{scroll-margin-top:75px}
 #student-auth{
+position:relative;
 max-width:680px;
 margin:auto;
-background:linear-gradient(145deg,#102b49,#091a2e);
-border:1px solid #285477;
-border-radius:18px;
-padding:27px;
-box-shadow:0 12px 35px #0004
+padding:32px;
+overflow:hidden;
+background:rgba(255,255,255,.075);
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px);
+border:1px solid rgba(255,255,255,.22);
+border-radius:24px;
+box-shadow:
+0 20px 55px rgba(0,0,0,.35),
+inset 0 1px 1px rgba(255,255,255,.15)
 }
-#student-auth h3{color:var(--green);margin:14px 0}
+#student-auth:before{
+content:"";
+position:absolute;
+width:220px;
+height:220px;
+top:-120px;
+right:-80px;
+background:rgba(22,201,255,.18);
+border-radius:50%;
+filter:blur(45px);
+pointer-events:none
+}
+#student-auth h3{
+position:relative;
+color:var(--green);
+margin:14px 0;
+font-size:21px
+}
 #student-auth input{
+position:relative;
 width:100%;
-padding:14px;
+padding:15px;
 margin:7px 0;
-background:#07182a;
+background:rgba(3,18,35,.65);
 color:white;
-border:1px solid #34516e;
-border-radius:9px;
-font-size:15px
+border:1px solid rgba(160,210,255,.3);
+border-radius:12px;
+font-size:15px;
+outline:none;
+transition:.25s
 }
-#student-auth input:focus{outline:2px solid var(--cyan)}
+#student-auth input::placeholder{color:#a9bfd5}
+#student-auth input:focus{
+border-color:var(--cyan);
+box-shadow:0 0 0 3px rgba(22,201,255,.15)
+}
 .auth-buttons{
 display:flex;
 gap:12px;
-margin-top:12px;
+margin-top:14px;
 flex-wrap:wrap
 }
 .auth-buttons button{flex:1}
+.google-btn{
+width:100%;
+margin-top:12px;
+padding:13px;
+border-radius:11px;
+border:1px solid rgba(255,255,255,.35);
+background:rgba(255,255,255,.1);
+color:white;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+transition:.25s
+}
+.google-btn:hover{
+background:rgba(255,255,255,.18);
+transform:translateY(-2px)
+}
 #authMessage,#studentStatus{
+position:relative;
 margin-top:13px;
 color:var(--green);
 overflow-wrap:anywhere
 }
+#studentStatus{color:#c7e6ff}
+
 .cta{
 text-align:center;
 padding:48px 15px;
@@ -336,9 +386,7 @@ footer p{margin-top:6px;font-size:14px}
 
 [hidden]{display:none!important}
 
-/* =========================
-   KIDAR AI - BOUTON FLOTTANT
-========================= */
+/* BOUTON FLOTTANT KIDAR AI */
 .kidar-ai-button{
 position:fixed;
 right:18px;
@@ -361,13 +409,8 @@ transition:.25s
 transform:translateY(-4px);
 box-shadow:0 8px 30px #16c9ff88
 }
-.kidar-ai-icon{
-font-size:25px;
-line-height:1
-}
-.kidar-ai-button span:last-child{
-letter-spacing:.5px
-}
+.kidar-ai-icon{font-size:25px;line-height:1}
+.kidar-ai-button span:last-child{letter-spacing:.5px}
 
 @media(max-width:900px){
 .hero-grid{grid-template-columns:1fr}
@@ -392,7 +435,7 @@ nav a{font-size:13px}
 .section{padding:46px 0}
 .courses,.why-grid{grid-template-columns:1fr}
 .card img{height:180px}
-#student-auth{padding:20px 15px}
+#student-auth{padding:22px 16px}
 .actions .btn{width:100%}
 .kidar-ai-button{
 right:12px;
@@ -579,6 +622,7 @@ font-size:14px
 <p class="section-subtitle" data-i18n="studentDesc">Créez votre compte ou connectez-vous pour accéder aux cours.</p>
 
 <div id="student-auth">
+
 <h3 data-i18n="registerTitle">Créer un compte</h3>
 <input id="studentName" type="text" placeholder="Nom complet" autocomplete="name">
 <input id="studentEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
@@ -594,8 +638,13 @@ font-size:14px
 <button id="logoutBtn" class="btn btn-outline" type="button" hidden>Se déconnecter</button>
 </div>
 
+<button id="googleBtn" class="google-btn" type="button">
+Continuer avec Google
+</button>
+
 <p id="authMessage" aria-live="polite"></p>
 <p id="studentStatus"></p>
+
 </div>
 </div>
 </section>
@@ -619,7 +668,6 @@ font-size:14px
 </div>
 </footer>
 
-<!-- BOUTON KIDAR AI -->
 <a href="kidar-ai.html" class="kidar-ai-button" aria-label="Ouvrir KIDAR AI">
 <span class="kidar-ai-icon">🤖</span>
 <span>KIDAR AI</span>
@@ -694,6 +742,7 @@ ctaDesc:"انضم إلى KIDAR DIGITAL LEARNING وطور مهاراتك."
 function translatePage(){
 const lang=document.getElementById('lang').value;
 const data=translations[lang];
+
 document.documentElement.lang=lang;
 document.body.dir=lang==='ar'?'rtl':'ltr';
 
@@ -720,7 +769,9 @@ appId:"1:249824117699:web:19e45a868808f68a787376",
 measurementId:"G-2HZ87CHQFR"
 };
 
-if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+if(!firebase.apps.length){
+firebase.initializeApp(firebaseConfig);
+}
 
 const auth=firebase.auth();
 const message=document.getElementById('authMessage');
@@ -733,11 +784,15 @@ const errors={
 'auth/weak-password':'Choisissez un mot de passe plus sécurisé.',
 'auth/invalid-credential':'E-mail ou mot de passe incorrect.',
 'auth/network-request-failed':'Problème de connexion Internet.',
-'auth/too-many-requests':'Trop de tentatives. Réessayez plus tard.'
+'auth/too-many-requests':'Trop de tentatives. Réessayez plus tard.',
+'auth/popup-closed-by-user':'La fenêtre Google a été fermée.',
+'auth/operation-not-allowed':'Activez ce fournisseur dans Firebase Authentication.',
+'auth/popup-blocked':'Autorisez les fenêtres pop-up pour ce site.'
 };
 message.textContent=errors[error.code]||'Une erreur est survenue. Vérifiez votre connexion et réessayez.';
 }
 
+/* INSCRIPTION */
 document.getElementById('registerBtn').addEventListener('click',async()=>{
 const name=document.getElementById('studentName').value.trim();
 const email=document.getElementById('studentEmail').value.trim();
@@ -759,6 +814,7 @@ showError(error);
 }
 });
 
+/* CONNEXION E-MAIL */
 document.getElementById('loginBtn').addEventListener('click',async()=>{
 const email=document.getElementById('loginEmail').value.trim();
 const password=document.getElementById('loginPassword').value;
@@ -778,6 +834,20 @@ showError(error);
 }
 });
 
+/* CONNEXION GOOGLE */
+document.getElementById('googleBtn').addEventListener('click',async()=>{
+message.textContent='Connexion Google en cours...';
+
+try{
+const provider=new firebase.auth.GoogleAuthProvider();
+await auth.signInWithPopup(provider);
+message.textContent='Connexion Google réussie !';
+}catch(error){
+showError(error);
+}
+});
+
+/* DECONNEXION */
 document.getElementById('logoutBtn').addEventListener('click',async()=>{
 try{
 await auth.signOut();
@@ -787,25 +857,30 @@ showError(error);
 }
 });
 
+/* ETAT DE CONNEXION */
 auth.onAuthStateChanged(user=>{
 const logout=document.getElementById('logoutBtn');
 const login=document.getElementById('loginBtn');
 const register=document.getElementById('registerBtn');
+const google=document.getElementById('googleBtn');
 
 if(user){
 status.textContent='Connecté : '+(user.displayName||user.email);
 logout.hidden=false;
 login.hidden=true;
 register.hidden=true;
+google.hidden=true;
 }else{
 status.textContent="Vous n'êtes pas connecté.";
 logout.hidden=true;
 login.hidden=false;
 register.hidden=false;
+google.hidden=false;
 }
 });
 
-document.querySelectorAll('.course-link').forEach(link=>
+/* ACCES AUX COURS DEPUIS L'ACCUEIL */
+document.querySelectorAll('.course-link').forEach(link=>{
 link.addEventListener('click',event=>{
 event.preventDefault();
 
@@ -816,8 +891,8 @@ return;
 }
 
 window.location.href=link.getAttribute('href');
-})
-);
+});
+});
 </script>
 
 </body>
