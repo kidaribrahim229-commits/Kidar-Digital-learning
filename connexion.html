@@ -1,1 +1,140 @@
-’
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061426">
+<title>Connexion - KIDAR DIGITAL LEARNING</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#061426,#103d60);
+ color:#f4f8ff;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.login-box{
+ width:100%;
+ max-width:430px;
+ background:#102b49;
+ border:1px solid #245575;
+ border-radius:20px;
+ padding:30px 24px;
+ box-shadow:0 15px 45px #0006;
+}
+.logo{text-align:center;color:#16e6a0;font-size:25px;font-weight:bold}
+h1{text-align:center;font-size:27px}
+.subtitle{text-align:center;color:#b7c8dc}
+input{
+ width:100%;
+ padding:15px;
+ margin:10px 0;
+ border:1px solid #42627e;
+ border-radius:10px;
+ background:#071b30;
+ color:white;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:15px;
+ border:0;
+ border-radius:10px;
+ background:#16e6a0;
+ color:#061426;
+ font-weight:bold;
+ font-size:17px;
+}
+a{color:#16e6a0;text-decoration:none}
+.links{text-align:center;line-height:2;margin-top:20px}
+#message{text-align:center;margin-top:15px;color:#16e6a0}
+</style>
+</head>
+
+<body>
+<div class="login-box">
+
+<div class="logo">KIDAR DIGITAL LEARNING</div>
+
+<h1>Bienvenue !</h1>
+<p class="subtitle">Connectez-vous à votre espace étudiant.</p>
+
+<form id="loginForm">
+<input id="email" type="email"
+placeholder="Adresse e-mail" required>
+
+<input id="password" type="password"
+placeholder="Mot de passe" required>
+
+<button type="submit" id="loginBtn">
+Se connecter
+</button>
+</form>
+
+<p id="message" aria-live="polite"></p>
+
+<div class="links">
+<p>Pas encore de compte ?</p>
+<a href="inscription.html">Créer un compte</a>
+<br>
+<a href="index.html">← Retour à l'accueil</a>
+</div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+ apiKey:"AIzaSyAgv6sBweQoX9i2JrkHi2wylRC5TzAAafM",
+ authDomain:"kidar-digital-learning.firebaseapp.com",
+ projectId:"kidar-digital-learning",
+ storageBucket:"kidar-digital-learning.firebasestorage.app",
+ messagingSenderId:"249824117699",
+ appId:"1:249824117699:web:19e45a868808f68a787376",
+ measurementId:"G-2HZ87CHQFR"
+};
+
+if(!firebase.apps.length){
+ firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+
+document.getElementById("loginForm")
+.addEventListener("submit",async function(e){
+ e.preventDefault();
+
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const message=document.getElementById("message");
+ const button=document.getElementById("loginBtn");
+
+ button.disabled=true;
+ button.textContent="Connexion...";
+ message.textContent="";
+
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+  message.textContent="Connexion réussie !";
+  window.location.href="index.html";
+ }catch(error){
+  message.textContent="Erreur : "+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="Se connecter";
+ }
+});
+</script>
+
+</body>
+</html>
