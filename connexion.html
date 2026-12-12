@@ -126,7 +126,7 @@ document.getElementById("loginForm")
  try{
   await auth.signInWithEmailAndPassword(email,password);
   message.textContent="Connexion réussie !";
-  window.location.href="index.html";
+  window.location.href="cybersecurite.html";
  }catch(error){
   message.textContent="Erreur : "+error.message;
  }finally{
